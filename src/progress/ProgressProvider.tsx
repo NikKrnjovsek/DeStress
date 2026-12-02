@@ -1,103 +1,30 @@
-import {
-	useCallback,
-	useEffect,
-	useMemo,
-	useRef,
-	useState,
-	type ReactNode,
-} from "react";
-import type { User as AuthUser } from "firebase/auth";
-import { loadUser } from "../auth/auth";
-import { db } from "../firebase";
-import type { GameResult } from "../models/game";
-import type { User } from "../models/user";
-import { saveFinishedGame } from "../services/progress";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
+import { lessonsById } from "../data/lessons";
 import { ProgressContext } from "../hooks/useProgress";
+import type { GameResult } from "../models/game";
+import { applyGameResult } from "./applyGameResult";
+import { parseGameResult } from "./progressValidation";
+import { loadProgress, saveLessonProgress } from "./progressStore";
 
-interface ProgressProviderProps {
-	user: AuthUser;
-	children: ReactNode;
-}
-
-export function ProgressProvider({ user, children }: ProgressProviderProps) {
-	return (
-		<AccountProgressProvider key={user.uid} user={user}>
-			{children}
-		</AccountProgressProvider>
-	);
-}
-
-function AccountProgressProvider({
-	user: authUser,
-	children,
-}: ProgressProviderProps) {
-	const [state, setState] = useState<{
-		user: User | null;
-		loading: boolean;
-		error: unknown;
-	}>({ user: null, loading: true, error: null });
-	const isMounted = useRef(true);
-	const refreshVersion = useRef(0);
-
-	const refresh = useCallback(async () => {
-		if (!isMounted.current) return;
-		const currentVersion = ++refreshVersion.current;
-		setState((previous) => ({ ...previous, loading: true, error: null }));
-		try {
-			const loadedUser = await loadUser(authUser);
-			if (
-				isMounted.current &&
-				currentVersion === refreshVersion.current
-			) {
-				setState({ user: loadedUser, loading: false, error: null });
-			}
-		} catch (error) {
-			if (
-				isMounted.current &&
-				currentVersion === refreshVersion.current
-			) {
-				setState((previous) => ({
-					...previous,
-					loading: false,
-					error,
-				}));
-			}
-		}
-	}, [authUser]);
-
-	useEffect(() => {
-		isMounted.current = true;
-		void refresh();
-		return () => {
-			isMounted.current = false;
-		};
-	}, [refresh]);
+export function ProgressProvider({ children }: { children: ReactNode }) {
+	const [lessonProgress, setLessonProgress] = useState(loadProgress);
 
 	const saveGame = useCallback(
-		async (
-			lessonId: string,
-			result: GameResult,
-			attemptId: string = crypto.randomUUID(),
-		) => {
-			if (!isMounted.current) {
-				throw new Error("This account session has ended.");
-			}
-			const savedResult = await saveFinishedGame(
-				db,
-				authUser.uid,
-				lessonId,
-				result,
-				attemptId,
-			);
-			if (isMounted.current) await refresh();
-			return savedResult;
+		async (lessonId: string, result: GameResult) => {
+			if (!lessonsById.has(lessonId)) throw new Error("Unknown lesson.");
+			const attempt = parseGameResult(result);
+			// Vedno beremo shranjeno stanje, ker je aplikacija lahko odprta v več zavihkih
+			const previous = loadProgress()[lessonId];
+			const { progress, saved } = applyGameResult(previous, attempt);
+			setLessonProgress(saveLessonProgress(lessonId, progress));
+			return saved;
 		},
-		[authUser.uid, refresh],
+		[],
 	);
 
 	const value = useMemo(
-		() => ({ ...state, refresh, saveGame }),
-		[state, refresh, saveGame],
+		() => ({ lessonProgress, saveGame }),
+		[lessonProgress, saveGame],
 	);
 	return <ProgressContext value={value}>{children}</ProgressContext>;
 }

@@ -1,6 +1,6 @@
 import { REQUIRED_GAMES, type GameResults } from "../models/game";
 import type { Lesson } from "../models/lesson";
-import { isLessonCompleted, type LessonProgress } from "../models/user";
+import { isLessonCompleted, type LessonProgress } from "../models/progress";
 import { getGameAccuracy, getStarsForAccuracy } from "./scoring";
 
 export function getLessonGrade(games: GameResults, previous?: LessonProgress) {

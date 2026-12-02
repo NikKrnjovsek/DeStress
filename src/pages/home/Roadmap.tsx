@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useRoutePath } from "../../hooks/useRoutePath";
 import { levels, wordsById } from "../../data";
 import type { Lesson } from "../../models/lesson";
-import type { LessonProgress } from "../../models/user";
+import type { LessonProgress } from "../../models/progress";
 import { getLessonProgression } from "../../game/progression";
 import RoadmapStop from "./RoadmapStop";
 import "./Roadmap.css";
@@ -13,19 +13,13 @@ import { pickRoadmapMessage } from "../../data/tobi-messages";
 interface RoadmapProps {
 	lessons: Lesson[]; // že razvrščene (data/lessons)
 	progress: Record<string, LessonProgress>;
-	displayName?: string; // ni na voljo, dokler se profil nalaga
 	onSelectLesson: (lessonId: string) => void;
 }
 
 // Vzorec cik-cak: levo, sredina, desno, sredina, levo ...
 const SIDES = ["left", "center", "right", "center"] as const;
 
-function Roadmap({
-	lessons,
-	progress,
-	displayName,
-	onSelectLesson,
-}: RoadmapProps) {
+function Roadmap({ lessons, progress, onSelectLesson }: RoadmapProps) {
 	const { mapRef, path } = useRoutePath();
 	// Naključno izbiro naredimo samo enkrat, ob prikazu strani
 	const [messageChoice] = useState(() => Math.random());
@@ -49,7 +43,6 @@ function Roadmap({
 	const allDone = progression.length > 0 && doneCount === progression.length;
 	const wordIds = currentLesson?.content.wordIds ?? [];
 	const tobi = pickRoadmapMessage(messageChoice, allDone, {
-		name: displayName,
 		lesson: currentLesson,
 		word: wordsById.get(wordIds[Math.floor(wordChoice * wordIds.length)]),
 	});

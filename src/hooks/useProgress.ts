@@ -1,18 +1,11 @@
 import { createContext, useContext } from "react";
 import type { GameResult } from "../models/game";
-import type { User } from "../models/user";
-import type { SaveGameResult } from "../services/progress";
+import type { LessonProgressMap } from "../models/progress";
+import type { SaveGameResult } from "../progress/applyGameResult";
 
 export interface ProgressContextValue {
-	user: User | null;
-	loading: boolean;
-	error: unknown;
-	refresh: () => Promise<void>;
-	saveGame: (
-		lessonId: string,
-		result: GameResult,
-		attemptId?: string,
-	) => Promise<SaveGameResult>;
+	lessonProgress: LessonProgressMap;
+	saveGame: (lessonId: string, result: GameResult) => Promise<SaveGameResult>;
 }
 
 export const ProgressContext = createContext<ProgressContextValue | null>(null);
