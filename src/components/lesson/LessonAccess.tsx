@@ -5,13 +5,12 @@ import { useProgress } from "../../hooks/useProgress";
 
 export default function LessonAccess() {
 	const { lessonId } = useParams();
-	const { user } = useProgress();
-	if (!user) return null;
+	const { lessonProgress } = useProgress();
 	if (
-		getLessonAvailability(lessons, user.lessonProgress, lessonId ?? "") ===
+		getLessonAvailability(lessons, lessonProgress, lessonId ?? "") ===
 		"locked"
 	) {
 		return <Navigate to="/" replace />;
 	}
-	return <Outlet key={`${user.id}:${lessonId}`} />;
+	return <Outlet key={lessonId} />;
 }

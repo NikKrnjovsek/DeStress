@@ -1,6 +1,8 @@
-import { Timestamp } from "firebase/firestore";
 import type { GameResult, GameResults, GameType } from "../models/game";
-import type { LessonProgress } from "../models/user";
+import type { LessonProgress } from "../models/progress";
+
+// Podatki iz localStorage so lahko ročno spremenjeni ali iz starejše verzije,
+// zato jih pred uporabo preverimo.
 
 const GAME_TYPES: readonly GameType[] = [
 	"memory",
@@ -17,7 +19,7 @@ const RESULT_KEYS = [
 	"firstTryCorrect",
 ];
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
@@ -82,7 +84,7 @@ export function parseGameResult(value: unknown): GameResult {
 	};
 }
 
-export function parseGameResults(value: unknown): GameResults {
+function parseGameResults(value: unknown): GameResults {
 	if (!isRecord(value) || Object.keys(value).length === 0) {
 		throw new Error("Progress must contain finished games.");
 	}
@@ -96,13 +98,7 @@ export function parseGameResults(value: unknown): GameResults {
 }
 
 function parseCompletionDate(value: unknown): string {
-	if (value instanceof Timestamp) return value.toDate().toISOString();
-	if (
-		typeof value === "string" &&
-		/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/.test(value) &&
-		Number.isFinite(Date.parse(value)) &&
-		new Date(value).toISOString().slice(0, 19) === value.slice(0, 19)
-	) {
+	if (typeof value === "string" && Number.isFinite(Date.parse(value))) {
 		return value;
 	}
 	throw new Error("Invalid lesson completion timestamp.");

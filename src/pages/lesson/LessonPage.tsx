@@ -6,7 +6,7 @@ import { getGameStars } from "../../game/scoring";
 import { useWordAudio } from "../../hooks/useWordAudio";
 import type { GameType } from "../../models/game";
 import type { Lesson } from "../../models/lesson";
-import type { LessonProgress } from "../../models/user";
+import type { LessonProgress } from "../../models/progress";
 import type { Word } from "../../models/word";
 import "./LessonPage.css";
 

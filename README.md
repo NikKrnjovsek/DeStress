@@ -19,10 +19,10 @@ and earn rewards to personalize their experience.
 
 - 🗺️ **Learning roadmap:** 12 lessons with 8 vocabulary words each.
 - 🎮 **Four activities in every lesson:**
-  - **Match:** connect English words with their meanings.
-  - **Memory:** match words and pictures in a memory game.
-  - **Listening:** listen to a word and select the matching picture.
-  - **Fill in the Blank:** complete missing words.
+    - **Match:** connect English words with their meanings.
+    - **Memory:** match words and pictures in a memory game.
+    - **Listening:** listen to a word and select the matching picture.
+    - **Fill in the Blank:** complete missing words.
 - 📅 **Word of the week:** 52 weekly seasonal vocabulary entries with short
   usage examples.
 - 🔊 **Pronunciation audio:** AI-generated pronunciations for the vocabulary
@@ -32,11 +32,7 @@ and earn rewards to personalize their experience.
   mistakes; these results are averaged to determine the lesson's stars.
   Memory does not contribute to the star rating. Learners can earn up to
   36 lesson stars in total.
-- 🐾 **Profiles and avatars:** email-linked profiles with a choice of more than
-  15 animal-themed avatars. Some are available immediately, while others
-  unlock through collected stars.
-- 🐚 **Rewards and store:** learners earn seashells by completing lessons and
-  can spend them on app themes and avatar decorations.
+- 💾 **No account needed:** progress is stored locally in the browser.
 
 ## 🛠️ Technology stack
 
@@ -44,38 +40,19 @@ and earn rewards to personalize their experience.
 - Vite
 - TypeScript
 - CSS
-- Firebase Authentication
-- Cloud Firestore
 
 ## 🚀 Development
 
-Requires Node.js 24, npm 11, and Java 21.
+Requires Node.js 24 and npm 11.
 
 ```sh
 npm ci       # once after cloning, or when dependencies change
 npm run dev
 ```
 
-This starts Auth and Firestore emulators, creates the test user, and starts
-the app in one terminal. Stop with Ctrl+C; emulator data is saved for next time.
-
-- **Test user:** `test@example.com` / `test-password`
-- **Emulator UI:** http://127.0.0.1:4000
-- **Reset data:** stop the app and delete `.firebase/emulator-data/`.
-
-### 🔥 Firebase environment
-
-`.env.development` selects local emulators; `.env.production` selects live
-Firebase.
-
-To override either, set `VITE_USE_FIREBASE_EMULATORS=true` (local) or `false`
-(live) in `.env.local`, then restart Vite or rebuild.
-
-To run just the app without starting emulators:
-
-```sh
-npm run dev:app
-```
+There is no sign-in. Progress is saved in the browser's `localStorage`
+under the key `destress.progress`. To reset it, clear the site data in the
+browser or run `localStorage.removeItem("destress.progress")` in the console.
 
 ### 🎧 Recorded audio
 

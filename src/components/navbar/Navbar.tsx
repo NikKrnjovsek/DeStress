@@ -1,17 +1,11 @@
 import { useState, type MouseEvent } from "react";
 import { NavLink, useMatch, useNavigate } from "react-router";
-import { getAvatar } from "../../data/avatars";
-import { useProgress } from "../../hooks/useProgress";
 import "./Navbar.css";
 
-const LINKS = [
-	{ to: "/", label: "Učna pot" },
-	{ to: "/nagrade", label: "Nagrade" },
-];
+const LINKS = [{ to: "/", label: "Učna pot" }];
 
 function Navbar() {
 	const navigate = useNavigate();
-	const { user } = useProgress();
 	const inGame = useMatch("/lekcija/:lessonId/igra/*") !== null;
 	// Kam želi uporabnik, dokler ne potrdi odhoda iz igre
 	const [pendingPath, setPendingPath] = useState<string | null>(null);
@@ -29,7 +23,7 @@ function Navbar() {
 
 	return (
 		<header className="navbar">
-			<span className="navbar__brand">Stress</span>
+			<span className="navbar__brand">DeStress</span>
 			<nav className="navbar__links">
 				{LINKS.map((link) => (
 					<NavLink
@@ -45,24 +39,6 @@ function Navbar() {
 					</NavLink>
 				))}
 			</nav>
-			{user && (
-				<NavLink
-					to="/profil"
-					className="navbar__avatar"
-					data-ui-sound
-					aria-label="Moj profil"
-					title="Moj profil"
-					onClick={(event) => handleClick(event, "/profil")}
-				>
-					{/* Okvir je na ovoju, img ne podpira ::before/::after */}
-					<span
-						className={`navbar__avatar-frame frame--${user.activeFrame}`}
-					>
-						<img src={getAvatar(user.avatar).image} alt="" />
-					</span>
-				</NavLink>
-			)}
-
 			{pendingPath !== null && (
 				<div className="leave-dialog__backdrop">
 					<div

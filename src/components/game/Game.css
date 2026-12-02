@@ -116,6 +116,16 @@
 	text-align: center;
 }
 
+.game-save-error__message {
+	color: #942c27;
+	background: #fff0ed;
+	border: 1px solid #efc4bd;
+	border-radius: 12px;
+	padding: 12px;
+	margin: 0 0 18px;
+	line-height: 1.4;
+}
+
 .game-audio-error,
 .game-save-status {
 	color: var(--muted);

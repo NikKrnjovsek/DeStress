@@ -23,9 +23,8 @@ function GameResultSave({
 }: GameResultSaveProps) {
 	const navigate = useNavigate();
 	const { saveGame } = useProgress();
-	const { status, savedResult, save, retry } = useGameResultSave(
-		result,
-		(attempt, attemptId) => saveGame(lessonId, attempt, attemptId),
+	const { status, save, retry } = useGameResultSave(result, (attempt) =>
+		saveGame(lessonId, attempt),
 	);
 
 	useEffect(() => {
@@ -37,7 +36,6 @@ function GameResultSave({
 			<GameResult
 				title={title}
 				stars={getGameStars(result)}
-				shellsGained={savedResult?.shellsGained}
 				firstTryCorrect={result.firstTryCorrect}
 				total={result.totalItems}
 				turns={
@@ -55,7 +53,7 @@ function GameResultSave({
 			)}
 			{status === "error" && (
 				<div className="game-save-error">
-					<p className="auth-error" role="alert">
+					<p className="game-save-error__message" role="alert">
 						Rezultata ni bilo mogoče shraniti.
 					</p>
 					<button

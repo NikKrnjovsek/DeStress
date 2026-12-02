@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GameResult } from "../models/game";
-import type { SaveGameResult } from "../services/progress";
+import type { SaveGameResult } from "../progress/applyGameResult";
 
 interface GameSaveState {
 	status: "idle" | "saving" | "saved" | "error";
@@ -10,14 +10,10 @@ interface GameSaveState {
 
 export function useGameResultSave(
 	initialResult: GameResult,
-	initialSaveResult: (
-		attempt: GameResult,
-		attemptId: string,
-	) => Promise<SaveGameResult>,
+	initialSaveResult: (attempt: GameResult) => Promise<SaveGameResult>,
 ) {
 	const [attemptResult] = useState<GameResult>(() => ({ ...initialResult }));
 	const [saveAttempt] = useState(() => initialSaveResult);
-	const [attemptId] = useState(() => crypto.randomUUID());
 	const [state, setState] = useState<GameSaveState>({
 		status: "idle",
 		savedResult: null,
@@ -39,7 +35,7 @@ export function useGameResultSave(
 		if (pendingSave.current) return pendingSave.current;
 
 		pendingSave.current = Promise.resolve()
-			.then(() => saveAttempt(attemptResult, attemptId))
+			.then(() => saveAttempt(attemptResult))
 			.then(
 				(savedResult) => {
 					isSaved.current = true;
@@ -58,7 +54,7 @@ export function useGameResultSave(
 			});
 		setState({ status: "saving", savedResult: null, error: null });
 		return pendingSave.current;
-	}, [attemptResult, attemptId, saveAttempt]);
+	}, [attemptResult, saveAttempt]);
 
 	return { ...state, attemptResult, save, retry: save };
 }

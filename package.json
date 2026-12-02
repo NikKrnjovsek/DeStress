@@ -4,10 +4,7 @@
 	"version": "0.0.0",
 	"type": "module",
 	"scripts": {
-		"dev": "firebase emulators:exec --only auth,firestore --project demo-stress --import=.firebase/emulator-data --export-on-exit=.firebase/emulator-data --ui \"npm run emulators:seed && npm run dev:app\"",
-		"dev:app": "vite",
-		"emulators": "firebase emulators:start --only auth,firestore --project demo-stress --import=.firebase/emulator-data --export-on-exit=.firebase/emulator-data",
-		"emulators:seed": "node scripts/seed-emulators.mjs",
+		"dev": "vite",
 		"audio:generate": "node scripts/generate-audio.mjs",
 		"audio:check": "node scripts/generate-audio.mjs --check",
 		"audio:feedback": "node scripts/generate-feedback-audio.mjs",
@@ -16,7 +13,6 @@
 		"check": "prettier --check . && eslint . --max-warnings 0 && npm run build"
 	},
 	"dependencies": {
-		"firebase": "^13.0.0",
 		"openmoji": "^17.0.0",
 		"react": "^19.2.8",
 		"react-dom": "^19.2.8",
@@ -31,7 +27,6 @@
 		"eslint": "^10.10.0",
 		"eslint-plugin-react-hooks": "^7.1.1",
 		"eslint-plugin-react-refresh": "^0.5.6",
-		"firebase-tools": "^15.34.1",
 		"globals": "^17.12.0",
 		"prettier": "^3.9.10",
 		"typescript": "~6.0.2",

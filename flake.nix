@@ -24,7 +24,6 @@
             name = "stress";
             packages = [
               pkgs.nodejs_24
-              pkgs.jdk21_headless
             ];
           };
         in
