@@ -1,39 +1,160 @@
-/* Pisava Atkinson Hyperlegible */
-@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap");
+/* DeStress – nova paleta (C1: design tokens + temni način)
+   Nevtralna paleta z enim poudarkom (accent), ploski gumbi, tanki robovi.
+   Pisava Inter. Temni način sledi nastavitvi sistema ([data-theme] ga lahko izsili). */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
-/* Barve shranjene kot spremenljivke.
-   Uporabljajo jih vse strani. */
 :root {
-	--bg: #e6f2f7;
-	--paper: #ffffff;
-	--ink: #173042;
-	--muted: #55707f;
-	--line: #c7dce6;
-	--sea: #1c82b0;
-	--sea-soft: #d4eaf4;
-	--sun: #ffc23c;
-	--sun-soft: #fff0c7;
-	--leaf: #2f9a45;
-	--leaf-soft: #dcf1df;
-	--berry: #c93a66;
-	--berry-soft: #fadde6;
-	--night: #24466b;
-	--night-soft: #7fa3c4;
+	/* Svetla paleta: #213C51 #6594B1 #DDAED3 #EEEEEE (colorhunt) */
+	/* Površine in besedilo */
+	--bg: #eeeeee;
+	--surface: #ffffff;
+	--surface-2: #f5f6f7;
+	--ink: #213c51; /* naslovi, močno besedilo */
+	--ink-strong: #213c51; /* polnilo primarnih gumbov */
+	--text: #2a4761;
+	--muted: #6a8296;
+
+	/* Robovi in črte */
+	--border: #dddee0;
+	--divider: #e6e7e9;
+
+	/* Poudarek (zvezdice, napredek, aktivno stanje) */
+	--accent: #6594b1;
+	--accent-strong: #4f7e9b;
+	--accent-weak: #e4edf2;
+
+	/* Mehka značka (številka poglavja, aktivni zavihek) */
+	--badge-bg: #ddaed3;
+	--badge-ink: #213c51;
+
+	/* Zvezdice */
+	--star: var(--accent);
+	--star-empty: #c3ccd3;
+
+	/* Primarni gumb */
+	--primary-bg: var(--ink-strong);
+	--primary-ink: #ffffff;
+
+	/* Fokus */
+	--focus: #6594b1;
+
+	/* Oblika */
+	--radius-card: 14px;
+	--radius-btn: 10px;
+	--radius-pill: 999px;
+	--shadow-card: 0 1px 2px rgba(23, 48, 66, 0.04);
+
+	color-scheme: light;
+}
+
+/* Temni način: po sistemu, razen če je izrecno izbran svetli */
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		/* Temna paleta: #313647 #435663 #A3B087 #FFF8D4 (colorhunt) */
+		--bg: #313647;
+		--surface: #3a4052;
+		--surface-2: #435663;
+		--ink: #fff8d4;
+		--ink-strong: #fff8d4;
+		--text: #ece7cb;
+		--muted: #a0ab93;
+
+		--border: #435663;
+		--divider: #3c4254;
+
+		--accent: #a3b087;
+		--accent-strong: #b6c19d;
+		--accent-weak: #3b4239;
+
+		--badge-bg: #435663;
+		--badge-ink: #fff8d4;
+
+		--star: var(--accent);
+		--star-empty: #4c5668;
+
+		--primary-bg: var(--accent);
+		--primary-ink: #313647;
+
+		--focus: #a3b087;
+
+		--shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+
+		color-scheme: dark;
+	}
+}
+
+/* Izrecno izbran temni način */
+:root[data-theme="dark"] {
+	/* Temna paleta: #313647 #435663 #A3B087 #FFF8D4 (colorhunt) */
+	--bg: #313647;
+	--surface: #3a4052;
+	--surface-2: #435663;
+	--ink: #fff8d4;
+	--ink-strong: #fff8d4;
+	--text: #ece7cb;
+	--muted: #a0ab93;
+
+	--border: #435663;
+	--divider: #3c4254;
+
+	--accent: #a3b087;
+	--accent-strong: #b6c19d;
+	--accent-weak: #3b4239;
+
+	--badge-bg: #435663;
+	--badge-ink: #fff8d4;
+
+	--star: var(--accent);
+	--star-empty: #4c5668;
+
+	--primary-bg: var(--accent);
+	--primary-ink: #313647;
+
+	--focus: #a3b087;
+
+	--shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+
+	color-scheme: dark;
+}
+
+* {
+	box-sizing: border-box;
 }
 
 body {
 	margin: 0;
 	background: var(--bg);
-	color: var(--ink);
-	font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
-	font-size: 18px;
+	color: var(--text);
+	font-family:
+		"Inter",
+		system-ui,
+		-apple-system,
+		"Segoe UI",
+		Roboto,
+		sans-serif;
+	font-size: 16px;
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
 }
 
 button,
-input {
+input,
+select {
 	font-family: inherit;
+}
+
+a {
+	color: inherit;
+}
+
+/* Viden fokus za tipkovnico (dostopnost) */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+	border-radius: 8px;
 }
 
 .app-layout {
@@ -45,4 +166,24 @@ input {
 
 .app-layout__content {
 	flex: 1;
+}
+
+/* Osrednji stolpec vsebine */
+.page {
+	max-width: 1120px;
+	margin: 0 auto;
+	padding: 40px 24px 56px;
+}
+
+@media (max-width: 640px) {
+	.page {
+		padding: 24px 16px 40px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		animation: none !important;
+		transition: none !important;
+	}
 }

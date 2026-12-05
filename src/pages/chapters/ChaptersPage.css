@@ -1,0 +1,225 @@
+.chapters__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	flex-wrap: wrap;
+	margin-bottom: 28px;
+}
+
+.chapters__intro {
+	flex: 1 1 440px;
+	min-width: 280px;
+}
+
+.chapters__title {
+	margin: 0 0 16px;
+	font-size: 32px;
+	font-weight: 700;
+	color: var(--ink);
+	letter-spacing: -0.01em;
+}
+
+.chapters__progress-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	margin-bottom: 8px;
+}
+
+.chapters__progress-label {
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.chapters__progress-count {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--ink);
+}
+
+.chapters__star {
+	color: var(--accent);
+}
+
+.bar {
+	height: 8px;
+	background: var(--divider);
+	border-radius: var(--radius-pill);
+	overflow: hidden;
+}
+
+.bar__fill {
+	height: 100%;
+	background: var(--accent);
+	border-radius: var(--radius-pill);
+}
+
+/* Gumb "Nadaljuj" – poudarjen oris z obročem */
+.continue {
+	display: inline-flex;
+	align-items: center;
+	gap: 14px;
+	padding: 14px 22px;
+	background: var(--surface);
+	color: var(--ink);
+	border: 1.5px solid var(--ink-strong);
+	border-radius: 12px;
+	box-shadow: 0 0 0 4px var(--accent-weak);
+	cursor: pointer;
+	text-align: left;
+}
+
+.continue:hover {
+	background: var(--surface-2);
+}
+
+.continue__icon {
+	color: var(--ink);
+	display: inline-flex;
+}
+
+.continue__text {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.3;
+}
+
+.continue__text strong {
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--ink);
+}
+
+.continue__text small {
+	font-size: 13px;
+	color: var(--muted);
+}
+
+/* Mreža poglavij */
+.chapters__grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px;
+}
+
+@media (max-width: 900px) {
+	.chapters__grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 600px) {
+	.chapters__grid {
+		grid-template-columns: 1fr;
+	}
+
+	.continue {
+		width: 100%;
+	}
+}
+
+/* Kartica poglavja */
+.cc {
+	display: flex;
+	flex-direction: column;
+	min-height: 210px;
+	padding: 20px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-card);
+	box-shadow: var(--shadow-card);
+	cursor: pointer;
+	transition:
+		border-color 0.15s ease,
+		transform 0.15s ease;
+}
+
+.cc:hover {
+	border-color: var(--accent);
+	transform: translateY(-1px);
+}
+
+.cc--current {
+	border-color: var(--ink-strong);
+	border-width: 1.5px;
+}
+
+.cc__top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	margin-bottom: 14px;
+}
+
+.cc__num {
+	width: 40px;
+	height: 40px;
+	display: grid;
+	place-items: center;
+	border-radius: 10px;
+	background: var(--badge-bg);
+	color: var(--badge-ink);
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.cc__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 10px;
+	font-size: 13px;
+	color: var(--muted);
+	background: var(--surface-2);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-pill);
+}
+
+.cc__badge svg {
+	color: var(--accent);
+}
+
+.cc__title {
+	margin: 0 0 6px;
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--ink);
+}
+
+.cc__sl {
+	margin: 0 0 6px;
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.cc__desc {
+	margin: 0;
+	font-size: 14px;
+	color: var(--muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.cc__divider {
+	margin: 16px 0 12px;
+	margin-top: auto;
+	height: 1px;
+	background: var(--divider);
+}
+
+.cc__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.cc__count {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--muted);
+}
