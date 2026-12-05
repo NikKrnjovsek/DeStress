@@ -31,6 +31,12 @@
 	--star: var(--accent);
 	--star-empty: #c3ccd3;
 
+	/* Stanja vaj (pravilno / napaka) */
+	--success: #3f9e6a;
+	--success-weak: #eaf7ef;
+	--error: #cf5a6e;
+	--error-weak: #fbebee;
+
 	/* Primarni gumb */
 	--primary-bg: var(--ink-strong);
 	--primary-ink: #ffffff;
@@ -72,6 +78,11 @@
 		--star: var(--accent);
 		--star-empty: #4c5668;
 
+		--success: #86c39d;
+		--success-weak: #2a3a30;
+		--error: #d98a98;
+		--error-weak: #3b2b2f;
+
 		--primary-bg: var(--accent);
 		--primary-ink: #313647;
 
@@ -106,6 +117,11 @@
 
 	--star: var(--accent);
 	--star-empty: #4c5668;
+
+	--success: #86c39d;
+	--success-weak: #2a3a30;
+	--error: #d98a98;
+	--error-weak: #3b2b2f;
 
 	--primary-bg: var(--accent);
 	--primary-ink: #313647;
