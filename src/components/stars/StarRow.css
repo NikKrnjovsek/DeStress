@@ -1,0 +1,14 @@
+.starrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	line-height: 0;
+}
+
+.starrow__star--on {
+	color: var(--star);
+}
+
+.starrow__star--off {
+	color: var(--star-empty);
+}
