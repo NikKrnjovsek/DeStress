@@ -1,23 +1,19 @@
 /* S3a – Poveži (match), okvir fokusa. Samo videz. */
 
+/* En zaslon na sredini vsebine; glava/noga sta iz main viewa (AppLayout). */
 .focus {
-	min-height: 100vh;
-	min-height: 100dvh;
-	background: var(--bg);
-	padding: 24px;
-	display: flex;
-	justify-content: center;
+	max-width: 980px;
+	margin: 0 auto;
+	padding: 40px 24px 56px;
 }
 
 .focus__panel {
 	width: 100%;
-	max-width: 1180px;
 	background: var(--surface);
 	border: 1px solid var(--border);
 	border-radius: var(--radius-card);
 	box-shadow: var(--shadow-card);
 	overflow: hidden;
-	align-self: flex-start;
 }
 
 /* Zgornja vrstica: zapri / koraki / naslov vaje */
@@ -208,7 +204,7 @@
 
 @media (max-width: 640px) {
 	.focus {
-		padding: 12px;
+		padding: 24px 16px 40px;
 	}
 
 	.focus__title {

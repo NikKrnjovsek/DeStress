@@ -178,6 +178,9 @@ a:focus-visible,
 	min-height: 100dvh;
 	display: flex;
 	flex-direction: column;
+	/* Prepreči vodoravni drsnik, ko je navbar širok 100vw (glej .nav).
+	   `clip` ne ustvari drsnega konteksta, zato sticky navbar deluje naprej. */
+	overflow-x: clip;
 }
 
 .app-layout__content {

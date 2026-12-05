@@ -2,6 +2,10 @@
 	position: sticky;
 	top: 0;
 	z-index: 10;
+	/* Širina celotnega okna (vključno z drsnikom), da centrirana vsebina
+	   navbara obmiruje ne glede na to, ali stran drsi. Vsebina in noga
+	   se normalno premakneta z drsnikom. */
+	width: 100vw;
 	background: var(--surface);
 	border-bottom: 1px solid var(--border);
 }
