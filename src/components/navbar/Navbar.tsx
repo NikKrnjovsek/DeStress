@@ -1,25 +1,32 @@
+import { NavLink } from "react-router";
 import { LayoutGrid, Settings, Star } from "lucide-react";
 import { EARNED_STARS, TOTAL_STARS } from "../../pages/_mock/chapters";
 import "./Navbar.css";
 
-// Nova lupina (C2): samo dve povezavi + skupni napredek. Brez logike (prikaz).
+function linkClass({ isActive }: { isActive: boolean }) {
+	return isActive ? "nav__link nav__link--active" : "nav__link";
+}
+
+// Nova lupina (C2): samo dve povezavi + skupni napredek.
 function Navbar() {
 	const percent = Math.round((EARNED_STARS / TOTAL_STARS) * 100);
 
 	return (
 		<header className="nav">
 			<div className="nav__inner">
-				<span className="nav__brand">DeStress</span>
+				<NavLink to="/" className="nav__brand">
+					DeStress
+				</NavLink>
 
 				<nav className="nav__links" aria-label="Glavna navigacija">
-					<span className="nav__link nav__link--active">
+					<NavLink to="/" end className={linkClass}>
 						<LayoutGrid size={18} aria-hidden="true" />
 						Poglavja
-					</span>
-					<span className="nav__link">
+					</NavLink>
+					<NavLink to="/nastavitve" className={linkClass}>
 						<Settings size={18} aria-hidden="true" />
 						Nastavitve
-					</span>
+					</NavLink>
 				</nav>
 
 				<div
