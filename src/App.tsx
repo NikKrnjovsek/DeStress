@@ -5,6 +5,8 @@ import ChaptersPage from "./pages/chapters/ChaptersPage";
 import ChapterPage from "./pages/chapter/ChapterPage";
 import PartExercise from "./pages/exercise/PartExercise";
 import BuildExercise from "./pages/exercise/BuildExercise";
+import ListenExercise from "./pages/exercise/ListenExercise";
+import MemoryExercise from "./pages/exercise/MemoryExercise";
 
 function App() {
 	return (
@@ -32,6 +34,8 @@ function App() {
 				{/* Prikazni izgled vaje »Sestavi poved« (C). Funkcionalnost in
 				    povezavo s tokom dela je za A in B :)))). */}
 				<Route path="/vaja/sestavi" element={<BuildExercise />} />
+				<Route path="/vaja/poslusaj" element={<ListenExercise />} />
+				<Route path="/vaja/spomin" element={<MemoryExercise />} />
 			</Route>
 			<Route path="*" element={<Navigate to="/" replace />} />
 		</Routes>

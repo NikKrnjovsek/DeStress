@@ -1,0 +1,351 @@
+/* S3d – Poslušaj (listening). Eno okno na sredini; glava/noga sta iz main viewa. */
+
+.ls-stage {
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 40px 24px 56px;
+}
+
+.ls-panel {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-card);
+	box-shadow: var(--shadow-card);
+	overflow: hidden;
+}
+
+/* Zgornja vrstica */
+.ls-bar {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	gap: 16px;
+	padding: 16px 20px;
+	border-bottom: 1px solid var(--divider);
+}
+
+.ls-close {
+	justify-self: start;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border: none;
+	background: transparent;
+	color: var(--ink);
+	border-radius: var(--radius-btn);
+	cursor: pointer;
+}
+
+.ls-close:hover {
+	background: var(--surface-2);
+}
+
+.ls-steps {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+}
+
+.ls-steps-label {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ink);
+}
+
+.ls-segs {
+	display: flex;
+	gap: 6px;
+}
+
+.ls-seg {
+	width: 28px;
+	height: 4px;
+	border-radius: var(--radius-pill);
+	background: var(--star-empty);
+}
+
+.ls-seg--on {
+	background: var(--accent);
+}
+
+.ls-title {
+	justify-self: end;
+	font-size: 15px;
+	color: var(--muted);
+	font-weight: 500;
+}
+
+/* Telo */
+.ls-body {
+	background: var(--surface-2);
+	padding: 22px 26px 28px;
+}
+
+.ls-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.ls-heading {
+	margin: 0;
+	font-size: 24px;
+	font-weight: 700;
+	color: var(--ink);
+}
+
+.ls-count {
+	font-size: 15px;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.ls-progress {
+	margin-top: 10px;
+	height: 6px;
+	border-radius: var(--radius-pill);
+	background: var(--star-empty);
+	overflow: hidden;
+}
+
+.ls-progress__fill {
+	height: 100%;
+	border-radius: var(--radius-pill);
+	background: var(--accent);
+}
+
+/* Gumb za predvajanje */
+.ls-play {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	margin: 28px auto 24px;
+	padding: 14px 28px;
+	min-width: 220px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-pill);
+	background: var(--surface);
+	color: var(--ink);
+	font-size: 16px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.ls-play:hover {
+	border-color: var(--ink-strong);
+}
+
+/* Med predvajanjem (za A): obarvan gumb z valovi */
+.ls-play--playing {
+	background: var(--badge-bg);
+	border-color: var(--badge-bg);
+}
+
+.ls-waves {
+	display: inline-flex;
+	align-items: flex-end;
+	gap: 3px;
+	height: 16px;
+}
+
+.ls-waves span {
+	width: 3px;
+	height: 100%;
+	border-radius: var(--radius-pill);
+	background: var(--accent);
+	animation: ls-wave 900ms ease-in-out infinite;
+}
+
+.ls-waves span:nth-child(2) {
+	animation-delay: 150ms;
+}
+
+.ls-waves span:nth-child(3) {
+	animation-delay: 300ms;
+}
+
+@keyframes ls-wave {
+	0%,
+	100% {
+		transform: scaleY(0.4);
+	}
+	50% {
+		transform: scaleY(1);
+	}
+}
+
+/* Slikovne možnosti (2 × 2) */
+.ls-options {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 14px;
+}
+
+.ls-opt {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 14px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-card);
+	background: var(--surface);
+	cursor: pointer;
+}
+
+.ls-opt:hover {
+	border-color: var(--ink-strong);
+}
+
+/* Prikazna sličica (placeholder): prečrtan pravokotnik */
+.ls-thumb {
+	aspect-ratio: 16 / 10;
+	border-radius: var(--radius-btn);
+	background:
+		linear-gradient(
+			to bottom right,
+			transparent calc(50% - 1px),
+			var(--border) 50%,
+			transparent calc(50% + 1px)
+		),
+		linear-gradient(
+			to bottom left,
+			transparent calc(50% - 1px),
+			var(--border) 50%,
+			transparent calc(50% + 1px)
+		),
+		var(--surface-2);
+}
+
+.ls-cap {
+	text-align: center;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--muted);
+}
+
+/* Stanja možnosti (za A) */
+.ls-opt--correct {
+	border-color: var(--success);
+	background: var(--success-weak);
+}
+
+.ls-opt--correct .ls-cap {
+	color: var(--ink);
+}
+
+.ls-opt--error {
+	border-color: var(--error);
+	background: var(--error-weak);
+}
+
+.ls-opt--error .ls-cap {
+	color: var(--error);
+}
+
+/* Napaka zvoka (za A): rdeč trak, vaja se nadaljuje */
+.ls-error {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 0 0 20px;
+	padding: 14px 16px;
+	border: 1px solid var(--error);
+	border-radius: var(--radius-btn);
+	background: var(--error-weak);
+	color: var(--error);
+	font-size: 14px;
+}
+
+/* Besedilne možnosti (brez slike) – kot pri Dopolni (za A) */
+.ls-text {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+
+.ls-topt {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 14px 16px;
+	min-height: 52px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-btn);
+	background: var(--surface);
+	color: var(--ink);
+	font-size: 15px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.ls-topt--correct {
+	border-color: var(--success);
+	background: var(--success-weak);
+}
+
+.ls-topt--error {
+	border-color: var(--error);
+	background: var(--error-weak);
+	color: var(--error);
+}
+
+/* Noga, ko je odgovor pravilen (za A) */
+.ls-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 26px;
+	background: var(--surface);
+	border-top: 1px solid var(--divider);
+}
+
+.ls-foot__correct {
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--success);
+}
+
+.ls-next {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 12px 20px;
+	border: none;
+	border-radius: var(--radius-btn);
+	background: var(--primary-bg);
+	color: var(--primary-ink);
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ls-waves span {
+		animation: none;
+	}
+}
+
+@media (max-width: 640px) {
+	.ls-stage {
+		padding: 24px 16px 40px;
+	}
+
+	.ls-bar {
+		grid-template-columns: auto 1fr;
+	}
+
+	.ls-title {
+		display: none;
+	}
+
+	.ls-body {
+		padding: 20px 16px 24px;
+	}
+}
