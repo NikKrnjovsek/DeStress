@@ -8,6 +8,7 @@ import BuildExercise from "./pages/exercise/BuildExercise";
 import ListenExercise from "./pages/exercise/ListenExercise";
 import MemoryExercise from "./pages/exercise/MemoryExercise";
 import PartComplete from "./pages/exercise/PartComplete";
+import SettingsPage from "./pages/settings/SettingsPage";
 
 function App() {
 	return (
@@ -15,6 +16,7 @@ function App() {
 			<Route element={<AppLayout />}>
 				<Route path="/" element={<ChaptersPage />} />
 				<Route path="/poglavje/:chapterId" element={<ChapterPage />} />
+				<Route path="/nastavitve" element={<SettingsPage />} />
 				<Route
 					path="/poglavje/:chapterId/del/:partId/:exercise"
 					element={<PartExercise />}
