@@ -4,6 +4,7 @@ import Footer from "./components/footer/Footer";
 import ChaptersPage from "./pages/chapters/ChaptersPage";
 import ChapterPage from "./pages/chapter/ChapterPage";
 import PartExercise from "./pages/exercise/PartExercise";
+import BuildExercise from "./pages/exercise/BuildExercise";
 
 function App() {
 	return (
@@ -28,6 +29,9 @@ function App() {
 						<Navigate to="/poglavje/7/del/ch7-p1/dopolni" replace />
 					}
 				/>
+				{/* Prikazni izgled vaje »Sestavi poved« (C). Funkcionalnost in
+				    povezavo s tokom dela je za A in B :)))). */}
+				<Route path="/vaja/sestavi" element={<BuildExercise />} />
 			</Route>
 			<Route path="*" element={<Navigate to="/" replace />} />
 		</Routes>
