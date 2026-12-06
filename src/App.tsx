@@ -3,20 +3,31 @@ import Navbar from "./components/navbar/Navbar";
 import Footer from "./components/footer/Footer";
 import ChaptersPage from "./pages/chapters/ChaptersPage";
 import ChapterPage from "./pages/chapter/ChapterPage";
-import MatchExercise from "./pages/exercise/MatchExercise";
-import GapFillExercise from "./pages/exercise/GapFillExercise";
+import PartExercise from "./pages/exercise/PartExercise";
 
-// Prenova UI (C2–C5): nova lupina + strani Poglavja in Poglavje.
-// Zaenkrat samo videz s prikaznimi podatki, brez prave logike.
 function App() {
 	return (
 		<Routes>
 			<Route element={<AppLayout />}>
 				<Route path="/" element={<ChaptersPage />} />
 				<Route path="/poglavje/:chapterId" element={<ChapterPage />} />
-				{/* Zasloni vaj (C5) – znotraj lupine (glava in noga ostaneta) */}
-				<Route path="/vaja/povezi" element={<MatchExercise />} />
-				<Route path="/vaja/dopolni" element={<GapFillExercise />} />
+				<Route
+					path="/poglavje/:chapterId/del/:partId/:exercise"
+					element={<PartExercise />}
+				/>
+				{/* Stari povezavi na prikazni vaji, dokler deli niso povezani s stranjo poglavja. */}
+				<Route
+					path="/vaja/povezi"
+					element={
+						<Navigate to="/poglavje/7/del/ch7-p1/povezi" replace />
+					}
+				/>
+				<Route
+					path="/vaja/dopolni"
+					element={
+						<Navigate to="/poglavje/7/del/ch7-p1/dopolni" replace />
+					}
+				/>
 			</Route>
 			<Route path="*" element={<Navigate to="/" replace />} />
 		</Routes>

@@ -1,4 +1,4 @@
-/* S3b – Dopolni (gap-fill). Samo videz.
+/* S3b – Dopolni (gap-fill).
    En zaslon na sredini vsebine; glava/noga sta iz main viewa (AppLayout). */
 
 .gf-stage {
@@ -154,43 +154,59 @@
 
 /* Možnosti */
 .gf-options {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
 	gap: 12px;
 }
 
 .gf-opt {
+	position: relative;
+	flex: 0 1 calc(50% - 6px);
 	display: flex;
 	align-items: center;
-	gap: 10px;
-	padding: 14px 16px;
+	justify-content: center;
+	padding: 14px 40px;
 	min-height: 52px;
 	background: var(--surface);
 	border: 1px solid var(--border);
 	border-radius: var(--radius-btn);
 	color: var(--text);
+	font-size: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.gf-opt:hover:not(:disabled) {
+	border-color: var(--ink-strong);
+}
+
+.gf-opt:disabled {
+	cursor: default;
 }
 
 .gf-opt__num {
+	position: absolute;
+	left: 16px;
 	font-size: 13px;
 	color: var(--muted);
 	font-variant-numeric: tabular-nums;
-	min-width: 12px;
 }
 
 .gf-opt__label {
 	font-size: 15px;
 	font-weight: 500;
-	flex: 1;
+	text-align: center;
 }
 
 .gf-opt__icon {
-	flex: none;
+	position: absolute;
+	right: 16px;
 }
 
 .gf-opt--selected {
 	border: 2px solid var(--ink-strong);
-	padding: 13px 15px;
+	padding: 13px 39px;
 	color: var(--ink);
 }
 

@@ -1,4 +1,4 @@
-/* S3a – Poveži (match), okvir fokusa. Samo videz. */
+/* S3a – Poveži (match), okvir fokusa. */
 
 /* En zaslon na sredini vsebine; glava/noga sta iz main viewa (AppLayout). */
 .focus {
@@ -145,51 +145,144 @@
 	color: var(--muted);
 }
 
-/* Kartica elementa */
+/* Povezani pari, zbrani nad stolpcema: dve besedi, spojeni s kljukico */
+.match__done {
+	margin-top: 20px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid var(--divider);
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.match__pair {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+}
+
+.match__pair-word {
+	padding: 8px 18px;
+	background: var(--success-weak);
+	border: 1px solid var(--success);
+	color: var(--ink);
+	font-size: 14px;
+	font-weight: 500;
+	text-align: center;
+}
+
+.match__pair-word:first-child {
+	border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+	animation: match-join-left 320ms ease-out;
+}
+
+.match__pair-word:last-child {
+	border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+	animation: match-join-right 320ms ease-out;
+}
+
+.match__pair-link {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	margin: 0 -13px;
+	border-radius: 50%;
+	background: var(--success);
+	color: var(--success-weak);
+	box-shadow: 0 0 0 3px var(--surface-2);
+	animation: match-link-pop 320ms ease-out 200ms backwards;
+}
+
+@keyframes match-join-left {
+	from {
+		opacity: 0;
+		transform: translateX(-24px);
+	}
+}
+
+@keyframes match-join-right {
+	from {
+		opacity: 0;
+		transform: translateX(24px);
+	}
+}
+
+@keyframes match-link-pop {
+	from {
+		transform: scale(0);
+	}
+	60% {
+		transform: scale(1.25);
+	}
+}
+
+/* Skupno za angleške bloke in slovenske kartice */
 .mi {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 12px;
-	padding: 14px 16px;
+	gap: 10px;
 	min-height: 52px;
+	padding: 0 16px;
 	background: var(--surface);
 	border: 1px solid var(--border);
 	border-radius: var(--radius-btn);
 	color: var(--text);
+	font-size: inherit;
+	text-align: left;
+	cursor: pointer;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.mi:hover {
+	border-color: var(--ink-strong);
 }
 
 .mi__text {
+	flex: 1;
 	font-size: 15px;
 	font-weight: 500;
 }
 
-.mi__icons {
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
+/* Slovenska kartica, ki jo lahko vlečeš: enaka oblika, le zamaknjena */
+.mi--chip {
+	margin-left: 12px;
+	padding-left: 10px;
+	cursor: grab;
 }
 
-.mi__speak {
+.mi__grip {
+	flex: none;
 	color: var(--muted);
+}
+
+.mi--dragging {
+	opacity: 0.35;
+}
+
+.mi--lifted {
+	margin-left: 0;
+	cursor: grabbing;
+	border-color: var(--ink-strong);
+	box-shadow: 0 10px 24px rgb(0 0 0 / 0.22);
+	transform: rotate(-2deg);
 }
 
 /* Stanja */
 .mi--selected {
 	background: var(--badge-bg);
-	border: 2px solid var(--ink-strong);
-	padding: 13px 15px; /* izravna 2px rob */
+	border-color: var(--ink-strong);
+	box-shadow: inset 0 0 0 1px var(--ink-strong);
 	color: var(--ink);
 }
 
-.mi--matched {
-	background: var(--success-weak);
-	border-color: var(--success);
-	color: var(--ink);
-}
-
-.mi--matched .mi__status {
-	color: var(--success);
+.mi--over {
+	border-color: var(--accent);
+	box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .mi--error {
@@ -200,6 +293,48 @@
 
 .mi--error .mi__status {
 	color: var(--error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.match__pair-word,
+	.match__pair-link {
+		animation: none;
+	}
+
+	.mi--lifted {
+		transform: none;
+	}
+}
+
+/* Noga, ko je vse povezano */
+.focus__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 28px;
+	background: var(--surface);
+	border-top: 1px solid var(--divider);
+}
+
+.focus__done {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--success);
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.focus__next {
+	padding: 12px 20px;
+	border: none;
+	border-radius: var(--radius-btn);
+	background: var(--primary-bg);
+	color: var(--primary-ink);
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
 }
 
 @media (max-width: 640px) {
@@ -221,5 +356,13 @@
 
 	.match {
 		gap: 14px;
+	}
+
+	.mi--chip {
+		margin-left: 0;
+	}
+
+	.match__hint {
+		display: none;
 	}
 }
