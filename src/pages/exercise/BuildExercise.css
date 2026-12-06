@@ -1,0 +1,327 @@
+/* S3c – Sestavi poved. Eno okno na sredini; glava/noga sta iz main viewa. */
+
+.sp-stage {
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 40px 24px 56px;
+}
+
+.sp-panel {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-card);
+	box-shadow: var(--shadow-card);
+	overflow: hidden;
+}
+
+/* Zgornja vrstica: zapri / koraki / naslov dela */
+.sp-bar {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	gap: 16px;
+	padding: 16px 20px;
+	border-bottom: 1px solid var(--divider);
+}
+
+.sp-close {
+	justify-self: start;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border: none;
+	background: transparent;
+	color: var(--ink);
+	border-radius: var(--radius-btn);
+	cursor: pointer;
+}
+
+.sp-close:hover {
+	background: var(--surface-2);
+}
+
+.sp-steps {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+}
+
+.sp-steps-label {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ink);
+}
+
+.sp-segs {
+	display: flex;
+	gap: 6px;
+}
+
+.sp-seg {
+	width: 28px;
+	height: 4px;
+	border-radius: var(--radius-pill);
+	background: var(--star-empty);
+}
+
+.sp-seg--on {
+	background: var(--accent);
+}
+
+.sp-title {
+	justify-self: end;
+	font-size: 15px;
+	color: var(--accent-strong);
+	font-weight: 500;
+}
+
+/* Telo */
+.sp-body {
+	background: var(--surface-2);
+	padding: 22px 26px 28px;
+}
+
+.sp-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.sp-heading {
+	margin: 0;
+	font-size: 24px;
+	font-weight: 700;
+	color: var(--ink);
+}
+
+.sp-count {
+	font-size: 15px;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.sp-progress {
+	margin-top: 10px;
+	height: 6px;
+	border-radius: var(--radius-pill);
+	background: var(--star-empty);
+	overflow: hidden;
+}
+
+.sp-progress__fill {
+	height: 100%;
+	border-radius: var(--radius-pill);
+	background: var(--accent);
+}
+
+.sp-instr {
+	margin: 20px 0 16px;
+	color: var(--muted);
+	font-size: 15px;
+}
+
+/* Pladenj (cilj spuščanja) */
+.sp-tray {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	min-height: 104px;
+	padding: 18px;
+	border: 2px dashed var(--border);
+	border-radius: var(--radius-card);
+	background: var(--surface);
+	transition:
+		border-color 120ms ease,
+		background 120ms ease;
+}
+
+.sp-tray--empty {
+	align-items: center;
+	justify-content: center;
+}
+
+.sp-tray__placeholder {
+	color: var(--muted);
+	font-size: 15px;
+}
+
+/* Vse postavljeno → trden rob */
+.sp-tray--filled {
+	border-style: solid;
+}
+
+/* Med vlečenjem se cilj obarva */
+.sp-tray--over {
+	border-color: var(--accent);
+	border-style: solid;
+	background: var(--accent-weak);
+}
+
+.sp-tray--correct {
+	border-style: solid;
+	border-color: var(--success);
+	background: var(--success-weak);
+}
+
+.sp-tray--wrong {
+	border-style: solid;
+	border-color: var(--error);
+	background: var(--error-weak);
+}
+
+/* Beseda, postavljena v pladenj (klik jo vrne v nabor) */
+.sp-placed {
+	padding: 10px 16px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-btn);
+	background: var(--surface);
+	color: var(--ink);
+	font-size: 15px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.sp-tray--correct .sp-placed {
+	border-color: var(--success);
+	color: var(--ink);
+	cursor: default;
+}
+
+.sp-tray--wrong .sp-placed {
+	border-color: var(--error);
+}
+
+/* Nabor besed */
+.sp-bank {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 20px;
+}
+
+.sp-chip {
+	padding: 10px 16px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-btn);
+	background: var(--surface);
+	color: var(--ink);
+	font-size: 15px;
+	font-weight: 500;
+	cursor: grab;
+	touch-action: none;
+}
+
+.sp-chip:hover {
+	border-color: var(--ink-strong);
+}
+
+.sp-chip--dragging {
+	opacity: 0.35;
+}
+
+/* Prazno mesto v naboru (od koder je beseda vzeta) */
+.sp-slot {
+	min-width: 72px;
+	height: 44px;
+	border: 1px dashed var(--border);
+	border-radius: var(--radius-btn);
+	background: transparent;
+}
+
+/* Dvignjena beseda med vlečenjem: senca in rahel nagib */
+.sp-chip--lifted {
+	cursor: grabbing;
+	border-color: var(--ink-strong);
+	box-shadow: 0 10px 24px rgb(0 0 0 / 0.22);
+	transform: rotate(-2deg);
+}
+
+/* Noga */
+.sp-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 26px;
+	background: var(--surface);
+	border-top: 1px solid var(--divider);
+}
+
+.sp-foot__count,
+.sp-foot__hint {
+	font-size: 15px;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.sp-foot__wrong {
+	font-size: 15px;
+	font-weight: 500;
+	color: var(--error);
+}
+
+.sp-foot__done {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--success);
+}
+
+.sp-check,
+.sp-next {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 12px 20px;
+	border: none;
+	border-radius: var(--radius-btn);
+	background: var(--primary-bg);
+	color: var(--primary-ink);
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.sp-check:disabled {
+	background: var(--star-empty);
+	color: var(--surface);
+	cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sp-tray {
+		transition: none;
+	}
+
+	.sp-chip--lifted {
+		transform: none;
+	}
+}
+
+@media (max-width: 640px) {
+	.sp-stage {
+		padding: 24px 16px 40px;
+	}
+
+	.sp-title {
+		display: none;
+	}
+
+	.sp-bar {
+		grid-template-columns: auto 1fr;
+	}
+
+	.sp-body {
+		padding: 20px 16px 24px;
+	}
+
+	.sp-foot {
+		padding: 14px 16px;
+	}
+}

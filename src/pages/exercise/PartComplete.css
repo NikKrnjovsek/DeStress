@@ -1,0 +1,162 @@
+/* S4 – Del rešen (povzetek). Eno okno na sredini; glava/noga sta iz main viewa. */
+
+.pc-stage {
+	max-width: 560px;
+	margin: 0 auto;
+	padding: 56px 24px;
+}
+
+.pc-card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-card);
+	box-shadow: var(--shadow-card);
+	padding: 36px 32px 28px;
+	text-align: center;
+}
+
+.pc-eyebrow {
+	margin: 0 0 20px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+
+/* Krog z zvezdico */
+.pc-star {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 72px;
+	height: 72px;
+	margin-bottom: 16px;
+	border-radius: 50%;
+	background: var(--badge-bg);
+	color: var(--ink);
+	animation: pc-pop 420ms ease-out;
+}
+
+@keyframes pc-pop {
+	from {
+		transform: scale(0);
+	}
+	60% {
+		transform: scale(1.18);
+	}
+}
+
+.pc-title {
+	margin: 0 0 8px;
+	font-size: 28px;
+	font-weight: 700;
+	color: var(--ink);
+}
+
+/* Nagrada: »+1 ★« (oz. »Zvezdica ostane ★« ob ponovitvi) */
+.pc-reward {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 10px;
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--ink);
+}
+
+.pc-reward-star {
+	color: var(--star);
+}
+
+.pc-score {
+	margin: 0 0 24px;
+	font-size: 15px;
+	color: var(--muted);
+}
+
+.pc-score strong {
+	color: var(--ink);
+}
+
+/* Opomba o najboljšem rezultatu (stanje »ponovitev«) – pripravljeno za A */
+.pc-note {
+	margin: -12px 0 24px;
+	font-size: 14px;
+	color: var(--muted);
+	line-height: 1.5;
+}
+
+.pc-primary {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	padding: 14px 20px;
+	margin-bottom: 12px;
+	border: none;
+	border-radius: var(--radius-btn);
+	background: var(--primary-bg);
+	color: var(--primary-ink);
+	font-size: 16px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.pc-secondary {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	padding: 13px 20px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-btn);
+	background: var(--surface);
+	color: var(--ink);
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.pc-secondary:hover {
+	border-color: var(--ink-strong);
+}
+
+.pc-links {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 28px;
+	margin-top: 20px;
+}
+
+.pc-link {
+	border: none;
+	background: transparent;
+	color: var(--muted);
+	font-size: 15px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.pc-link:hover {
+	color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pc-star {
+		animation: none;
+	}
+}
+
+@media (max-width: 640px) {
+	.pc-stage {
+		padding: 32px 16px;
+	}
+
+	.pc-card {
+		padding: 28px 20px 24px;
+	}
+}
