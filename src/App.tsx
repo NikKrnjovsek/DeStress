@@ -7,6 +7,7 @@ import PartExercise from "./pages/exercise/PartExercise";
 import BuildExercise from "./pages/exercise/BuildExercise";
 import ListenExercise from "./pages/exercise/ListenExercise";
 import MemoryExercise from "./pages/exercise/MemoryExercise";
+import PartComplete from "./pages/exercise/PartComplete";
 
 function App() {
 	return (
@@ -36,6 +37,7 @@ function App() {
 				<Route path="/vaja/sestavi" element={<BuildExercise />} />
 				<Route path="/vaja/poslusaj" element={<ListenExercise />} />
 				<Route path="/vaja/spomin" element={<MemoryExercise />} />
+				<Route path="/vaja/opravljeno" element={<PartComplete />} />
 			</Route>
 			<Route path="*" element={<Navigate to="/" replace />} />
 		</Routes>
