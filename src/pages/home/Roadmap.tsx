@@ -1,14 +1,11 @@
-import { useState } from "react";
 import { useRoutePath } from "../../hooks/useRoutePath";
-import { levels, wordsById } from "../../data";
+import { levels } from "../../data";
 import type { Lesson } from "../../models/lesson";
 import type { LessonProgress } from "../../models/progress";
 import { getLessonProgression } from "../../game/progression";
 import RoadmapStop from "./RoadmapStop";
 import "./Roadmap.css";
 import WeeklyWordCard from "../../components/weekly-word/WeeklyWordCard";
-import TobiBubble from "../../components/mascot/TobiBubble";
-import { pickRoadmapMessage } from "../../data/tobi-messages";
 
 interface RoadmapProps {
 	lessons: Lesson[]; // že razvrščene (data/lessons)
@@ -21,9 +18,6 @@ const SIDES = ["left", "center", "right", "center"] as const;
 
 function Roadmap({ lessons, progress, onSelectLesson }: RoadmapProps) {
 	const { mapRef, path } = useRoutePath();
-	// Naključno izbiro naredimo samo enkrat, ob prikazu strani
-	const [messageChoice] = useState(() => Math.random());
-	const [wordChoice] = useState(() => Math.random());
 	const progression = getLessonProgression(lessons, progress);
 
 	// Koliko lekcij je že končanih (za vrstico napredka)
@@ -39,13 +33,6 @@ function Roadmap({ lessons, progress, onSelectLesson }: RoadmapProps) {
 	const currentLesson = progression.find(
 		(entry) => entry.status === "current",
 	)?.lesson;
-
-	const allDone = progression.length > 0 && doneCount === progression.length;
-	const wordIds = currentLesson?.content.wordIds ?? [];
-	const tobi = pickRoadmapMessage(messageChoice, allDone, {
-		lesson: currentLesson,
-		word: wordsById.get(wordIds[Math.floor(wordChoice * wordIds.length)]),
-	});
 
 	return (
 		<div className="roadmap">
@@ -87,14 +74,6 @@ function Roadmap({ lessons, progress, onSelectLesson }: RoadmapProps) {
 			</section>
 
 			<aside className="roadmap__side">
-				<div className="card">
-					<TobiBubble
-						mood={tobi.mood}
-						message={tobi.message}
-						size={144}
-					/>
-				</div>
-
 				{/* Kartico pokažemo samo, če trenutna lekcija obstaja */}
 				{currentLesson && (
 					<div className="card">
