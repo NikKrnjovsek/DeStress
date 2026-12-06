@@ -1,4 +1,4 @@
-/* S3b – Dopolni (gap-fill). Samo videz.
+/* S3b – Dopolni (gap-fill).
    En zaslon na sredini vsebine; glava/noga sta iz main viewa (AppLayout). */
 
 .gf-stage {
@@ -169,6 +169,17 @@
 	border: 1px solid var(--border);
 	border-radius: var(--radius-btn);
 	color: var(--text);
+	font-size: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.gf-opt:hover:not(:disabled) {
+	border-color: var(--ink-strong);
+}
+
+.gf-opt:disabled {
+	cursor: default;
 }
 
 .gf-opt__num {

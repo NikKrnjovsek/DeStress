@@ -1,28 +1,16 @@
-import { useNavigate } from "react-router";
-import { Check, Info, X } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Check, X } from "lucide-react";
+import { useFeedbackAudio } from "../../hooks/useFeedbackAudio";
+import { useGameSession } from "../../hooks/useGameSession";
+import { useKeyDown } from "../../hooks/useKeyDown";
+import { shuffle } from "../../utils/shuffle";
+import type { ExerciseProps } from "./types";
 import "./GapFillExercise.css";
 
-// Zaslon vaje S3b – Dopolni (gap-fill), C5. Samo videz.
-// En zaslon na sredini; glava (Navbar) in noga (Footer) ostaneta iz main viewa.
-// Brez logike: ni preverjanja, štetja, prehoda naprej ali razpiranja namiga.
-// Stanja možnosti (izbrano/pravilno/napaka) so pripravljena v CSS; priklopi
-// jih A (igre) z B-jevimi podatki. Tu je prikazano začetno stanje.
-
-type OptState = "default" | "selected" | "correct" | "error" | "muted";
-
-type Option = {
-	id: string;
-	label: string;
-	state: OptState;
-};
+type OptState = "default" | "correct" | "error" | "muted";
 
 function optClass(state: OptState) {
-	const base = "gf-opt";
-	if (state === "selected") return `${base} gf-opt--selected`;
-	if (state === "correct") return `${base} gf-opt--correct`;
-	if (state === "error") return `${base} gf-opt--error`;
-	if (state === "muted") return `${base} gf-opt--muted`;
-	return base;
+	return state === "default" ? "gf-opt" : `gf-opt gf-opt--${state}`;
 }
 
 function OptIcon({ state }: { state: OptState }) {
@@ -33,22 +21,76 @@ function OptIcon({ state }: { state: OptState }) {
 	return null;
 }
 
-// Začetno stanje vaje (brez izbire).
-const COUNT = 2;
-const TOTAL = 6;
-const STEP = 2;
-const STEP_TOTAL = 3;
+function GapFillExercise({
+	part,
+	step,
+	stepCount,
+	onClose,
+	onFinish,
+}: ExerciseProps) {
+	// V podatkih je pravilna možnost pogosto prva, zato jih premešamo.
+	const [questions] = useState(() =>
+		part.grammar.map((q) => ({ ...q, options: shuffle(q.options) })),
+	);
+	const { resolvedCount, totalCount, dispatch } = useGameSession({
+		gameType: "grammar",
+		itemIds: questions.map((q) => q.id),
+	});
+	const { play: playFeedback } = useFeedbackAudio();
 
-const OPTIONS: Option[] = [
-	{ id: "listen", label: "listen", state: "default" },
-	{ id: "listens", label: "listens", state: "default" },
-	{ id: "listening", label: "listening", state: "default" },
-	{ id: "is-listen", label: "is listen", state: "default" },
-];
+	const [index, setIndex] = useState(0);
+	const [wrong, setWrong] = useState<string[]>([]);
+	const [solved, setSolved] = useState(false);
 
-function GapFillExercise() {
-	const navigate = useNavigate();
-	const percent = Math.round((COUNT / TOTAL) * 100);
+	const question = questions[index];
+	const isLast = index === questions.length - 1;
+	const [before, after] = question.sentence.split("___");
+
+	function pick(option: string) {
+		if (solved || wrong.includes(option)) return;
+
+		const correct = option === question.correctAnswer;
+		dispatch({ type: "answer", itemId: question.id, correct });
+
+		if (correct) {
+			setSolved(true);
+			playFeedback(isLast ? "complete" : true);
+		} else {
+			setWrong([...wrong, option]);
+			playFeedback(false);
+		}
+	}
+
+	function next() {
+		if (isLast) {
+			onFinish();
+			return;
+		}
+		setIndex(index + 1);
+		setWrong([]);
+		setSolved(false);
+	}
+
+	useKeyDown((event) => {
+		if (event.key === "Enter" && solved) {
+			event.preventDefault();
+			next();
+			return;
+		}
+		const number = Number(event.key);
+		if (number >= 1 && number <= question.options.length) {
+			pick(question.options[number - 1]);
+		}
+	});
+
+	function optState(option: string): OptState {
+		if (solved)
+			return option === question.correctAnswer ? "correct" : "muted";
+		if (wrong.includes(option)) return "error";
+		return "default";
+	}
+
+	const percent = Math.round((resolvedCount / totalCount) * 100);
 
 	return (
 		<main className="gf-stage">
@@ -58,24 +100,24 @@ function GapFillExercise() {
 						type="button"
 						className="gf-close"
 						aria-label="Zapri vajo"
-						onClick={() => navigate("/")}
+						onClick={onClose}
 					>
 						<X size={22} aria-hidden="true" />
 					</button>
 
 					<div
 						className="gf-steps"
-						aria-label={`Vaja ${STEP} od ${STEP_TOTAL}`}
+						aria-label={`Vaja ${step} od ${stepCount}`}
 					>
 						<span className="gf-steps-label">
-							Vaja {STEP} od {STEP_TOTAL}
+							Vaja {step} od {stepCount}
 						</span>
 						<span className="gf-segs" aria-hidden="true">
-							{Array.from({ length: STEP_TOTAL }).map((_, i) => (
+							{Array.from({ length: stepCount }).map((_, i) => (
 								<span
 									key={i}
 									className={
-										i < STEP
+										i < step
 											? "gf-seg gf-seg--on"
 											: "gf-seg"
 									}
@@ -91,7 +133,7 @@ function GapFillExercise() {
 					<div className="gf-head">
 						<h1 className="gf-heading">Dopolni</h1>
 						<span className="gf-count">
-							{COUNT} / {TOTAL}
+							{resolvedCount} / {totalCount}
 						</span>
 					</div>
 					<div className="gf-progress" aria-hidden="true">
@@ -102,27 +144,62 @@ function GapFillExercise() {
 					</div>
 
 					<p className="gf-sentence">
-						My brother <span className="gf-gap">?</span> to really
-						loud music every evening.
+						{before}
+						{solved ? (
+							<span className="gf-fill">
+								{question.correctAnswer}
+							</span>
+						) : (
+							<span className="gf-gap">?</span>
+						)}
+						{after}
 					</p>
 
 					<div className="gf-options">
-						{OPTIONS.map((opt, i) => (
-							<div key={opt.id} className={optClass(opt.state)}>
-								<span className="gf-opt__num">{i + 1}</span>
-								<span className="gf-opt__label">
-									{opt.label}
-								</span>
-								<OptIcon state={opt.state} />
-							</div>
-						))}
+						{question.options.map((option, i) => {
+							const state = optState(option);
+							return (
+								<button
+									key={option}
+									type="button"
+									className={optClass(state)}
+									disabled={state !== "default"}
+									onClick={() => pick(option)}
+								>
+									<span className="gf-opt__num">{i + 1}</span>
+									<span className="gf-opt__label">
+										{option}
+									</span>
+									<OptIcon state={state} />
+								</button>
+							);
+						})}
 					</div>
-
-					<button type="button" className="gf-hint-btn">
-						<Info size={16} aria-hidden="true" />
-						Namig
-					</button>
 				</div>
+
+				{solved && (
+					<footer className="gf-foot">
+						<span className="gf-correct">
+							<Check size={18} aria-hidden="true" />
+							Pravilno
+						</span>
+						<button
+							type="button"
+							className="gf-next"
+							onClick={next}
+						>
+							{isLast ? "Končaj" : "Naprej"}
+							<ArrowRight size={16} aria-hidden="true" />
+						</button>
+					</footer>
+				)}
+				{!solved && wrong.length > 0 && (
+					<footer className="gf-foot gf-foot--retry">
+						<span className="gf-retry">
+							Ni pravilno, poskusi znova.
+						</span>
+					</footer>
+				)}
 			</div>
 		</main>
 	);
