@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { Navigate } from "react-router";
 import GameHeader from "../../components/game/GameHeader";
 import GameResultSave from "../../components/game/GameResultSave";
-import TobiBubble from "../../components/mascot/TobiBubble";
-import { useTobiReaction } from "../../game/useTobiReaction";
 import { wordsById } from "../../data";
 import { useGameSession } from "../../hooks/useGameSession";
 import { useFeedbackAudio } from "../../hooks/useFeedbackAudio";
@@ -48,8 +46,6 @@ function MatchRound({ lesson, onReplay }: MatchRoundProps) {
 		itemIds: words.map((w) => w.id),
 	});
 
-	const tobi = useTobiReaction();
-
 	const [enWords] = useState(() => shuffle(words));
 	const [slWords] = useState(() => shuffle(words));
 
@@ -87,8 +83,6 @@ function MatchRound({ lesson, onReplay }: MatchRoundProps) {
 			setSelectedSl(sl);
 			return;
 		}
-
-		tobi.onAnswer(en === sl);
 
 		if (en === sl) {
 			dispatch({ type: "answer", itemId: en, correct: true });
@@ -155,10 +149,6 @@ function MatchRound({ lesson, onReplay }: MatchRoundProps) {
 				done={resolvedCount}
 				total={totalCount}
 			/>
-
-			<div className="game-tobi">
-				<TobiBubble mood={tobi.mood} message={tobi.message} />
-			</div>
 
 			{error && (
 				<div className="game-audio-error" role="alert">

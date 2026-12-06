@@ -2,13 +2,11 @@ import { useRef, useState } from "react";
 import { Navigate } from "react-router";
 import GameHeader from "../../components/game/GameHeader";
 import GameResultSave from "../../components/game/GameResultSave";
-import TobiBubble from "../../components/mascot/TobiBubble";
 import { openmoji } from "../../data/images";
 import {
 	createListeningQuestions,
 	getListeningWords,
 } from "../../game/listening";
-import { useTobiReaction } from "../../game/useTobiReaction";
 import { useGameSession } from "../../hooks/useGameSession";
 import { useFeedbackAudio } from "../../hooks/useFeedbackAudio";
 import { useWordAudio } from "../../hooks/useWordAudio";
@@ -48,7 +46,6 @@ function ListeningRound({ lesson, onReplay }: ListeningRoundProps) {
 		gameType: "listening",
 		itemIds: questions.map((question) => question.word.id),
 	});
-	const tobi = useTobiReaction();
 	const [index, setIndex] = useState(0);
 	const [picked, setPicked] = useState<string | null>(null);
 	const [wrong, setWrong] = useState<string[]>([]);
@@ -76,7 +73,6 @@ function ListeningRound({ lesson, onReplay }: ListeningRoundProps) {
 		submissions.current.add(id);
 		const correct = id === question.word.id;
 		dispatch({ type: "answer", itemId: question.word.id, correct });
-		tobi.onAnswer(correct);
 		stop();
 		playFeedback(correct);
 
@@ -113,10 +109,6 @@ function ListeningRound({ lesson, onReplay }: ListeningRoundProps) {
 				done={resolvedCount}
 				total={totalCount}
 			/>
-
-			<div className="game-tobi">
-				<TobiBubble mood={tobi.mood} message={tobi.message} />
-			</div>
 
 			<div className="listening__player">
 				<button
@@ -194,7 +186,7 @@ function ListeningRound({ lesson, onReplay }: ListeningRoundProps) {
 			<div className="game-feedback" aria-live="polite">
 				{picked !== null && (
 					<>
-						{/* Odziv pove Tobi, tukaj ostane beseda, ki se je otrok uči */}
+						{/* Tukaj ostane beseda, ki se je otrok uči */}
 						<p className="game-message game-message--correct">
 							<strong lang="en">{question.word.en}</strong>
 						</p>

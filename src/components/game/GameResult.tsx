@@ -1,6 +1,5 @@
 import "./Game.css";
 import type { LessonStars } from "../../models/game";
-import TobiBubble from "../mascot/TobiBubble";
 
 interface GameResultProps {
 	title: string;
@@ -11,12 +10,6 @@ interface GameResultProps {
 	onReplay: () => void;
 	onBack: () => void;
 }
-
-const MESSAGES: Record<LessonStars, string> = {
-	1: "Dobro! Z vajo bo še bolje.",
-	2: "Zelo dobro!",
-	3: "Odlično!",
-};
 
 // Zaslon po koncu igre
 function GameResult({
@@ -62,19 +55,6 @@ function GameResult({
 					</span>
 				)
 			)}
-
-			<div className="game-result__tobi">
-				<TobiBubble
-					mood={stars === 1 ? "happy" : "cheer"}
-					message={
-						isMemory
-							? "Našel si vse pare!"
-							: stars !== null
-								? MESSAGES[stars]
-								: "Igra končana!"
-					}
-				/>
-			</div>
 
 			{!isMemory && firstTryCorrect !== null && (
 				<p className="game-result__score">
