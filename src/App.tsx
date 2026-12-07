@@ -4,7 +4,6 @@ import Footer from "./components/footer/Footer";
 import ChaptersPage from "./pages/chapters/ChaptersPage";
 import ChapterPage from "./pages/chapter/ChapterPage";
 import PartExercise from "./pages/exercise/PartExercise";
-import MemoryExercise from "./pages/exercise/MemoryExercise";
 import PartComplete from "./pages/exercise/PartComplete";
 import SettingsPage from "./pages/settings/SettingsPage";
 
@@ -47,8 +46,13 @@ function App() {
 						/>
 					}
 				/>
-				{/* Prikazni izgled (C), zaslona še nista povezana s tokom dela. */}
-				<Route path="/vaja/spomin" element={<MemoryExercise />} />
+				<Route
+					path="/vaja/spomin"
+					element={
+						<Navigate to="/poglavje/7/del/ch7-p1/spomin" replace />
+					}
+				/>
+				{/* Prikazni izgled (C), zaslon še ni povezan s tokom dela. */}
 				<Route path="/vaja/opravljeno" element={<PartComplete />} />
 			</Route>
 			<Route path="*" element={<Navigate to="/" replace />} />

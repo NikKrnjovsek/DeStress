@@ -118,16 +118,20 @@
 	background: var(--accent);
 }
 
-.mg-moves {
+.mg-info {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 4px 16px;
 	margin: 18px 0 16px;
 	color: var(--muted);
 	font-size: 15px;
 }
 
-/* Igralna plošča 4 × 4 */
+/* Igralna plošča 4 × 3 */
 .mg-board {
 	display: grid;
-	grid-template-columns: repeat(4, 1fr);
+	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 12px;
 }
 
@@ -141,12 +145,23 @@
 	border-radius: var(--radius-btn);
 	background: var(--divider);
 	text-align: center;
+	cursor: pointer;
+}
+
+.mg-card:not([aria-disabled="true"]):hover {
+	border-color: var(--ink-strong);
+}
+
+.mg-card[aria-disabled="true"] {
+	cursor: default;
 }
 
 .mg-card__label {
 	font-size: 15px;
 	font-weight: 600;
 	color: var(--ink);
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
 
 /* Odprta karta (v preverjanju) */
@@ -160,6 +175,40 @@
 .mg-card--matched {
 	background: var(--success-weak);
 	border-color: var(--success);
+}
+
+/* Noga, ko so najdeni vsi pari */
+.mg-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 26px;
+	background: var(--surface);
+	border-top: 1px solid var(--divider);
+}
+
+.mg-foot__done {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--success);
+}
+
+.mg-next {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 12px 20px;
+	border: none;
+	border-radius: var(--radius-btn);
+	background: var(--primary-bg);
+	color: var(--primary-ink);
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
 }
 
 @media (max-width: 640px) {
@@ -179,8 +228,18 @@
 		padding: 20px 16px 24px;
 	}
 
+	/* Na telefonu 3 × 4, da daljše besede ostanejo berljive */
 	.mg-board {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 8px;
+	}
+
+	.mg-card {
+		padding: 6px;
+	}
+
+	.mg-foot {
+		padding: 14px 16px;
 	}
 
 	.mg-card__label {
