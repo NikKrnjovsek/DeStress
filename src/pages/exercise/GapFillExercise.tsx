@@ -38,7 +38,7 @@ function GapFillExercise({
 			options: shuffle(q.options),
 		})),
 	);
-	const { resolvedCount, totalCount, dispatch } = useGameSession({
+	const { resolvedCount, totalCount, result, dispatch } = useGameSession({
 		gameType: "grammar",
 		itemIds: questions.map((q) => q.id),
 	});
@@ -69,7 +69,7 @@ function GapFillExercise({
 
 	function next() {
 		if (isLast) {
-			onFinish();
+			if (result) onFinish(result);
 			return;
 		}
 		setIndex(index + 1);

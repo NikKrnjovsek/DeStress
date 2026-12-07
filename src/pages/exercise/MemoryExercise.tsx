@@ -31,10 +31,11 @@ function MemoryExercise({
 	onFinish,
 }: ExerciseProps) {
 	const [cards] = useState(() => createMemoryCards(part, PAIR_COUNT));
-	const { resolvedCount, totalCount, isComplete, dispatch } = useGameSession({
-		gameType: "memory",
-		itemIds: [...new Set(cards.map((card) => card.wordId))],
-	});
+	const { resolvedCount, totalCount, isComplete, result, dispatch } =
+		useGameSession({
+			gameType: "memory",
+			itemIds: [...new Set(cards.map((card) => card.wordId))],
+		});
 	const { play: playFeedback } = useFeedbackAudio();
 	const { speak, stop } = useSpeech();
 
@@ -49,6 +50,10 @@ function MemoryExercise({
 		return () => clearTimeout(timer);
 	}, [open]);
 
+	function finish() {
+		if (result) onFinish(result);
+	}
+
 	useKeyDown((event) => {
 		if (event.key !== "Enter" || event.repeat || !isComplete) return;
 		// Na gumbu za zapiranje Enter še vedno zapre vajo.
@@ -58,7 +63,7 @@ function MemoryExercise({
 		)
 			return;
 		event.preventDefault();
-		onFinish();
+		finish();
 	});
 
 	function cardState(card: MemoryCard): CardState {
@@ -191,7 +196,7 @@ function MemoryExercise({
 						<button
 							type="button"
 							className="mg-next"
-							onClick={onFinish}
+							onClick={finish}
 						>
 							Končaj
 							<ArrowRight size={16} aria-hidden="true" />

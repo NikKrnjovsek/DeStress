@@ -101,10 +101,11 @@ function MatchExercise({
 }: ExerciseProps) {
 	// Vsak zagon vaje dobi drug nabor besed.
 	const [words] = useState(() => sample(part.words, MIN_PAIRS, MAX_PAIRS));
-	const { resolvedCount, totalCount, isComplete, dispatch } = useGameSession({
-		gameType: "matching",
-		itemIds: words.map((word) => word.id),
-	});
+	const { resolvedCount, totalCount, isComplete, result, dispatch } =
+		useGameSession({
+			gameType: "matching",
+			itemIds: words.map((word) => word.id),
+		});
 	const { play: playFeedback } = useFeedbackAudio();
 
 	const [enWords] = useState(() => shuffle(words));
@@ -128,10 +129,14 @@ function MatchExercise({
 		return () => clearTimeout(timer);
 	}, [wrong]);
 
+	function finish() {
+		if (result) onFinish(result);
+	}
+
 	useKeyDown((event) => {
 		if (event.key === "Enter" && isComplete) {
 			event.preventDefault();
-			onFinish();
+			finish();
 		}
 	});
 
@@ -342,7 +347,7 @@ function MatchExercise({
 						<button
 							type="button"
 							className="focus__next"
-							onClick={onFinish}
+							onClick={finish}
 						>
 							Naprej
 						</button>

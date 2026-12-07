@@ -5,10 +5,12 @@ import GapFillExercise from "./GapFillExercise";
 import ListenExercise from "./ListenExercise";
 import MatchExercise from "./MatchExercise";
 import MemoryExercise from "./MemoryExercise";
+import SpellExercise from "./SpellExercise";
+import { isSpellable } from "../../game/spelling";
 import type { ExerciseProps } from "./types";
 
 interface Exercise {
-	slug: string; // zadnji del poti, npr. /poglavje/7/del/ch7-p1/povezi
+	slug: string; // pri dodatni vadbi zadnji del poti, npr. /poglavje/7/del/ch7-p1/spomin
 	Component: ComponentType<ExerciseProps>;
 	isReady: (part: Part) => boolean; // ali ima del dovolj vsebine za to vajo
 }
@@ -19,6 +21,11 @@ const EXERCISES: readonly Exercise[] = [
 		slug: "povezi",
 		Component: MatchExercise,
 		isReady: (part) => part.words.length >= 2,
+	},
+	{
+		slug: "zapisi",
+		Component: SpellExercise,
+		isReady: (part) => part.words.some(isSpellable),
 	},
 	{
 		slug: "dopolni",

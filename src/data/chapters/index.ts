@@ -46,3 +46,31 @@ const chapterByPartId = new Map<string, Chapter>(
 export function getChapterOfPart(partId: string): Chapter | undefined {
 	return chapterByPartId.get(partId);
 }
+
+// Del ima vsebino za vaje (prazni deli se v UI lahko označijo »kmalu«).
+export function isPartReady(part: Part): boolean {
+	return part.words.length > 0 && part.grammar.length > 0;
+}
+
+// Vsi deli po vrsti (poglavje 1 del 1 … poglavje 9 del 4).
+const allParts: readonly Part[] = chapters.flatMap((chapter) => chapter.parts);
+
+// Naslednji del z vsebino za podanim delom (za gumb »Naslednji del«).
+export function getNextReadyPart(partId: string): Part | undefined {
+	const index = allParts.findIndex((part) => part.id === partId);
+	if (index === -1) return undefined;
+	return allParts.slice(index + 1).find(isPartReady);
+}
+
+// Pot do reševanja dela, npr. /poglavje/7/del/ch7-p1.
+export function getPartPath(part: Part): string {
+	const chapter = getChapterOfPart(part.id);
+	return chapter ? `/poglavje/${chapter.number}/del/${part.id}` : "/";
+}
+
+// Prvi del z vsebino, ki še ni rešen (za gumb »Nadaljuj«).
+export function getFirstOpenPart(
+	isDone: (partId: string) => boolean,
+): Part | undefined {
+	return allParts.find((part) => isPartReady(part) && !isDone(part.id));
+}

@@ -3,8 +3,8 @@ import Navbar from "./components/navbar/Navbar";
 import Footer from "./components/footer/Footer";
 import ChaptersPage from "./pages/chapters/ChaptersPage";
 import ChapterPage from "./pages/chapter/ChapterPage";
+import PartRunner from "./pages/exercise/PartRunner";
 import PartExercise from "./pages/exercise/PartExercise";
-import PartComplete from "./pages/exercise/PartComplete";
 import SettingsPage from "./pages/settings/SettingsPage";
 
 function App() {
@@ -15,28 +15,15 @@ function App() {
 				<Route path="/poglavje/:chapterId" element={<ChapterPage />} />
 				<Route path="/nastavitve" element={<SettingsPage />} />
 				<Route
+					path="/poglavje/:chapterId/del/:partId"
+					element={<PartRunner />}
+				/>
+				{/* Dodatna vadba (Poslušaj, Spomin), ki ne vpliva na zvezdico. */}
+				<Route
 					path="/poglavje/:chapterId/del/:partId/:exercise"
 					element={<PartExercise />}
 				/>
-				{/* Stare povezave na prikazne vaje, dokler deli niso povezani s stranjo poglavja. */}
-				<Route
-					path="/vaja/povezi"
-					element={
-						<Navigate to="/poglavje/7/del/ch7-p1/povezi" replace />
-					}
-				/>
-				<Route
-					path="/vaja/dopolni"
-					element={
-						<Navigate to="/poglavje/7/del/ch7-p1/dopolni" replace />
-					}
-				/>
-				<Route
-					path="/vaja/sestavi"
-					element={
-						<Navigate to="/poglavje/7/del/ch7-p1/sestavi" replace />
-					}
-				/>
+				{/* Stare povezave na prikazne vaje. */}
 				<Route
 					path="/vaja/poslusaj"
 					element={
@@ -52,8 +39,6 @@ function App() {
 						<Navigate to="/poglavje/7/del/ch7-p1/spomin" replace />
 					}
 				/>
-				{/* Prikazni izgled (C), zaslon še ni povezan s tokom dela. */}
-				<Route path="/vaja/opravljeno" element={<PartComplete />} />
 			</Route>
 			<Route path="*" element={<Navigate to="/" replace />} />
 		</Routes>

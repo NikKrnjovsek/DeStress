@@ -218,7 +218,7 @@ function BuildExercise({
 	const [questions] = useState(() =>
 		createBuildQuestions(part, SENTENCE_COUNT),
 	);
-	const { resolvedCount, totalCount, dispatch } = useGameSession({
+	const { resolvedCount, totalCount, result, dispatch } = useGameSession({
 		gameType: "build",
 		itemIds: questions.map((q) => q.id),
 	});
@@ -269,7 +269,7 @@ function BuildExercise({
 
 	function next() {
 		if (isLast) {
-			onFinish();
+			if (result) onFinish(result);
 			return;
 		}
 		setIndex(index + 1);

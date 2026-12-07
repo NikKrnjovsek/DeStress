@@ -33,7 +33,7 @@ function ListenExercise({
 	const [questions] = useState(() =>
 		createListeningQuestions(part, WORD_COUNT),
 	);
-	const { resolvedCount, totalCount, dispatch } = useGameSession({
+	const { resolvedCount, totalCount, result, dispatch } = useGameSession({
 		gameType: "listening",
 		itemIds: questions.map((q) => q.word.id),
 	});
@@ -65,7 +65,7 @@ function ListenExercise({
 
 	function next() {
 		if (isLast) {
-			onFinish();
+			if (result) onFinish(result);
 			return;
 		}
 		setIndex(index + 1);

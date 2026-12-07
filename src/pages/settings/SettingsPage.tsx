@@ -1,5 +1,21 @@
-import { useState } from "react";
-import { Download, Monitor, Moon, RotateCcw, Sun, Upload } from "lucide-react";
+import { useRef, useState, type ChangeEvent } from "react";
+import {
+	Check,
+	Download,
+	Monitor,
+	Moon,
+	RotateCcw,
+	Sun,
+	Upload,
+	X,
+} from "lucide-react";
+import { useProgress } from "../../hooks/useProgress";
+import {
+	exportProgress,
+	importProgress,
+	resetProgress,
+	type ImportResult,
+} from "../../progress/progressStore";
 import {
 	getStoredThemeMode,
 	setThemeMode,
@@ -7,9 +23,8 @@ import {
 } from "../../theme/themeMode";
 import "./SettingsPage.css";
 
-// Stran »Nastavitve« (C6). Tema dela (C). Izvoz/uvoz/ponastavitev
-// napredka so pripravljeni, a še brez funkcije – priklopi B!!! Ko bosta na voljo,
-// se gumbom doda onClick in odstrani disabled.
+// Stran »Nastavitve« (C6). Tema dela (C), izvoz/uvoz/ponastavitev napredka
+// kličejo progressStore (B5).
 
 const THEME_OPTIONS: {
 	mode: ThemeMode;
@@ -21,8 +36,34 @@ const THEME_OPTIONS: {
 	{ mode: "dark", label: "Temna", Icon: Moon },
 ];
 
+function importMessage(result: ImportResult): string {
+	if (result.ok) {
+		return `Napredek uvožen (rešenih delov: ${result.partCount}).`;
+	}
+	return result.reason === "unsupported-version"
+		? "Datoteka je iz novejše ali starejše verzije aplikacije in je ni mogoče uvoziti."
+		: "Datoteka ni veljaven izvoz napredka DeStress.";
+}
+
 function SettingsPage() {
 	const [theme, setTheme] = useState<ThemeMode>(() => getStoredThemeMode());
+	const { totalStars, issue } = useProgress();
+	const fileInput = useRef<HTMLInputElement>(null);
+	const [message, setMessage] = useState<string | null>(null);
+	const [confirmReset, setConfirmReset] = useState(false);
+
+	async function handleImport(event: ChangeEvent<HTMLInputElement>) {
+		const file = event.target.files?.[0];
+		event.target.value = ""; // ista datoteka se lahko izbere znova
+		if (!file) return;
+		setMessage(importMessage(await importProgress(file)));
+	}
+
+	function handleReset() {
+		resetProgress();
+		setConfirmReset(false);
+		setMessage("Napredek je ponastavljen.");
+	}
 
 	function choose(mode: ThemeMode) {
 		setThemeMode(mode);
@@ -64,27 +105,73 @@ function SettingsPage() {
 				</p>
 
 				<div className="settings__actions">
-					<button type="button" className="settings__btn" disabled>
+					<button
+						type="button"
+						className="settings__btn"
+						disabled={totalStars === 0}
+						onClick={() => {
+							exportProgress();
+							setMessage("Napredek je izvožen v datoteko.");
+						}}
+					>
 						<Download size={16} aria-hidden="true" />
 						Izvozi napredek
 					</button>
-					<button type="button" className="settings__btn" disabled>
+					<button
+						type="button"
+						className="settings__btn"
+						onClick={() => fileInput.current?.click()}
+					>
 						<Upload size={16} aria-hidden="true" />
 						Uvozi napredek
 					</button>
-					<button
-						type="button"
-						className="settings__btn settings__btn--danger"
-						disabled
-					>
-						<RotateCcw size={16} aria-hidden="true" />
-						Ponastavi napredek
-					</button>
+					<input
+						ref={fileInput}
+						type="file"
+						accept="application/json,.json"
+						hidden
+						onChange={handleImport}
+					/>
+					{confirmReset ? (
+						<>
+							<button
+								type="button"
+								className="settings__btn settings__btn--danger"
+								onClick={handleReset}
+							>
+								<Check size={16} aria-hidden="true" />
+								Da, pobriši ves napredek
+							</button>
+							<button
+								type="button"
+								className="settings__btn"
+								onClick={() => setConfirmReset(false)}
+							>
+								<X size={16} aria-hidden="true" />
+								Prekliči
+							</button>
+						</>
+					) : (
+						<button
+							type="button"
+							className="settings__btn settings__btn--danger"
+							disabled={totalStars === 0}
+							onClick={() => {
+								setMessage(null);
+								setConfirmReset(true);
+							}}
+						>
+							<RotateCcw size={16} aria-hidden="true" />
+							Ponastavi napredek
+						</button>
+					)}
 				</div>
 
-				<p className="settings__hint">
-					Izvoz, uvoz in ponastavitev bodo delovali, ko bo
-					priklopljena shramba napredka.
+				<p className="settings__hint" role="status">
+					{message ??
+						(issue
+							? "Shranjenega napredka ni bilo mogoče prebrati, zato se začne znova."
+							: "Napredek je shranjen samo v tem brskalniku. Za prenos na drugo napravo ga izvozi in uvozi.")}
 				</p>
 			</section>
 

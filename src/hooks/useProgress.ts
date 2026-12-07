@@ -1,17 +1,31 @@
-import { createContext, useContext } from "react";
-import type { GameResult } from "../models/game";
-import type { LessonProgressMap } from "../models/progress";
-import type { SaveGameResult } from "../progress/applyGameResult";
+import { useMemo, useSyncExternalStore } from "react";
+import { TOTAL_PARTS } from "../data/chapters";
+import {
+	completePart,
+	getChapterStars,
+	getProgress,
+	getTotalStars,
+	isPartDone,
+	subscribeProgress,
+} from "../progress/progressStore";
 
-export interface ProgressContextValue {
-	lessonProgress: LessonProgressMap;
-	saveGame: (lessonId: string, result: GameResult) => Promise<SaveGameResult>;
-}
-
-export const ProgressContext = createContext<ProgressContextValue | null>(null);
-
+// Napredek po delih za komponente. Se samodejno osveži ob vsaki spremembi,
+// tudi če je aplikacija odprta v več zavihkih.
 export function useProgress() {
-	const progress = useContext(ProgressContext);
-	if (!progress) throw new Error("ProgressProvider is required.");
-	return progress;
+	const snapshot = useSyncExternalStore(subscribeProgress, getProgress);
+
+	return useMemo(() => {
+		const { parts, issue } = snapshot;
+		return {
+			parts,
+			issue,
+			totalStars: getTotalStars(parts),
+			maxStars: TOTAL_PARTS,
+			isPartDone: (partId: string) => isPartDone(partId, parts),
+			getChapterStars: (chapterId: string) =>
+				getChapterStars(chapterId, parts),
+			getBestScore: (partId: string) => parts[partId]?.bestScore ?? null,
+			completePart,
+		};
+	}, [snapshot]);
 }
