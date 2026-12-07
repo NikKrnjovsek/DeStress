@@ -58,6 +58,7 @@ To reset it, clear the site data in the browser or run
 ### ✅ Checks
 
 - `npm run check` - formatting, linting, and build.
+- `npm test` - unit tests (Vitest) for progress storage and game logic.
 - `npm run format` - format files.
 
 ## 🔗 Sources and acknowledgements

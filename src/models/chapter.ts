@@ -21,4 +21,3 @@ export interface Chapter {
 	description?: string; // optional opis za kartico poglavja
 	parts: Part[]; // štirje deli
 }
-
