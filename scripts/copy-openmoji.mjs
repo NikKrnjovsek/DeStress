@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile } from "node:fs/promises";
+import { copyFile, mkdir, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -7,11 +7,11 @@ import { fileURLToPath } from "node:url";
 
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 
-const dataFiles = [
-	"src/data/words.ts",
-	"src/data/lessons/index.ts",
-	"src/data/weekly-words.ts",
-];
+// vsebina poglavij (data/chapters/*.ts)
+const chaptersDirectory = "src/data/chapters";
+const dataFiles = (await readdir(path.join(projectRoot, chaptersDirectory)))
+	.filter((file) => file.endsWith(".ts"))
+	.map((file) => path.join(chaptersDirectory, file));
 
 const codes = new Set();
 

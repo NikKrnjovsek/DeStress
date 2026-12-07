@@ -51,27 +51,9 @@ npm run dev
 ```
 
 There is no sign-in. Progress is saved in the browser's `localStorage`
-under the key `destress.progress`. To reset it, clear the site data in the
-browser or run `localStorage.removeItem("destress.progress")` in the console.
-
-### 🎧 Recorded audio
-
-All speech uses local [ElevenLabs](https://elevenlabs.io) recordings. Set `ELEVENLABS_API_KEY` in `.env.local`, then run:
-
-```sh
-npm run audio:generate
-```
-
-Only missing recordings are generated. To replace existing recordings, use
-`npm run audio:generate -- --word red --force`,
-`npm run audio:generate -- --sentence colours/colours-1 --force`, or `--all --force`.
-Without `--force`, `--word` and `--sentence` also let you generate a single missing
-recording. The default checks/generates both vocabulary and grammar recordings.
-Change `VOICE_ID` near the top of `scripts/generate-audio.mjs` to switch voices.
-
-`npm run audio:check` reports missing recordings or changes to the text, voice,
-or model without calling the API (exit status 1 if anything needs updating).
-The settings for each recording are saved in `scripts/audio-manifest.json`.
+under the key `destress.progress.v1` (one entry per solved chapter part).
+To reset it, clear the site data in the browser or run
+`localStorage.removeItem("destress.progress.v1")` in the console.
 
 ### ✅ Checks
 
@@ -104,11 +86,6 @@ Most emoji illustrations and icons used in the application are from
 - **License:**
   [Creative Commons Attribution-ShareAlike 4.0 International
   (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
-
-### ElevenLabs - generated pronunciation audio
-
-Word-pronunciation audio was generated using
-[ElevenLabs](https://elevenlabs.io/) text-to-speech technology.
 
 ### 📚 Learning-content and design references
 

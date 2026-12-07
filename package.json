@@ -5,8 +5,6 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite",
-		"audio:generate": "node scripts/generate-audio.mjs",
-		"audio:check": "node scripts/generate-audio.mjs --check",
 		"audio:feedback": "node scripts/generate-feedback-audio.mjs",
 		"build": "tsc -b && vite build",
 		"format": "prettier --write .",
