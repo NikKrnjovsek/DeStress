@@ -1,6 +1,6 @@
 import { NavLink } from "react-router";
 import { LayoutGrid, Settings, Star } from "lucide-react";
-import { EARNED_STARS, TOTAL_STARS } from "../../pages/_mock/chapters";
+import { useProgress } from "../../hooks/useProgress";
 import "./Navbar.css";
 
 function linkClass({ isActive }: { isActive: boolean }) {
@@ -9,7 +9,8 @@ function linkClass({ isActive }: { isActive: boolean }) {
 
 // Nova lupina (C2): samo dve povezavi + skupni napredek.
 function Navbar() {
-	const percent = Math.round((EARNED_STARS / TOTAL_STARS) * 100);
+	const { totalStars, maxStars } = useProgress();
+	const percent = Math.round((totalStars / maxStars) * 100);
 
 	return (
 		<header className="nav">
@@ -31,7 +32,7 @@ function Navbar() {
 
 				<div
 					className="nav__progress"
-					aria-label={`Skupni napredek: ${EARNED_STARS} od ${TOTAL_STARS} zvezdic`}
+					aria-label={`Skupni napredek: ${totalStars} od ${maxStars} zvezdic`}
 				>
 					<div className="nav__bar" aria-hidden="true">
 						<div
@@ -40,7 +41,7 @@ function Navbar() {
 						/>
 					</div>
 					<span className="nav__count">
-						{EARNED_STARS}/{TOTAL_STARS}
+						{totalStars}/{maxStars}
 						<Star
 							size={14}
 							fill="currentColor"

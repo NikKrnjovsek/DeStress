@@ -67,3 +67,10 @@ export function getPartPath(part: Part): string {
 	const chapter = getChapterOfPart(part.id);
 	return chapter ? `/poglavje/${chapter.number}/del/${part.id}` : "/";
 }
+
+// Prvi del z vsebino, ki še ni rešen (za gumb »Nadaljuj«).
+export function getFirstOpenPart(
+	isDone: (partId: string) => boolean,
+): Part | undefined {
+	return allParts.find((part) => isPartReady(part) && !isDone(part.id));
+}
