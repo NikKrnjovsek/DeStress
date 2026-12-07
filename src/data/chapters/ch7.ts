@@ -221,5 +221,3 @@ export const ch7: Chapter = {
 };
 
 export default ch7;
-
-
