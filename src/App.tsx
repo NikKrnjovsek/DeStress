@@ -4,7 +4,6 @@ import Footer from "./components/footer/Footer";
 import ChaptersPage from "./pages/chapters/ChaptersPage";
 import ChapterPage from "./pages/chapter/ChapterPage";
 import PartExercise from "./pages/exercise/PartExercise";
-import ListenExercise from "./pages/exercise/ListenExercise";
 import MemoryExercise from "./pages/exercise/MemoryExercise";
 import PartComplete from "./pages/exercise/PartComplete";
 import SettingsPage from "./pages/settings/SettingsPage";
@@ -39,8 +38,16 @@ function App() {
 						<Navigate to="/poglavje/7/del/ch7-p1/sestavi" replace />
 					}
 				/>
-				{/* Prikazni izgled (C), vaji še nista povezani s tokom dela. */}
-				<Route path="/vaja/poslusaj" element={<ListenExercise />} />
+				<Route
+					path="/vaja/poslusaj"
+					element={
+						<Navigate
+							to="/poglavje/7/del/ch7-p1/poslusaj"
+							replace
+						/>
+					}
+				/>
+				{/* Prikazni izgled (C), zaslona še nista povezana s tokom dela. */}
 				<Route path="/vaja/spomin" element={<MemoryExercise />} />
 				<Route path="/vaja/opravljeno" element={<PartComplete />} />
 			</Route>
