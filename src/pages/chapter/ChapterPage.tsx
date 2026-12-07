@@ -1,17 +1,26 @@
-import { useNavigate, useParams } from "react-router";
-import { ChevronLeft, Play, RotateCcw, Star } from "lucide-react";
-import { mockChapters, PARTS_PER_CHAPTER } from "../_mock/chapters";
+import { Navigate, useNavigate, useParams } from "react-router";
+import { ChevronLeft, Clock, Play, RotateCcw, Star } from "lucide-react";
+import {
+	chaptersById,
+	getPartPath,
+	isPartReady,
+	PARTS_PER_CHAPTER,
+} from "../../data/chapters";
+import { useProgress } from "../../hooks/useProgress";
 import { StarRow } from "../../components/stars/StarRow";
 import "./ChapterPage.css";
 
-// Stran poglavja s seznamom 4 delov (C4). Samo videz, brez prave logike.
+// Stran poglavja s seznamom 4 delov (C4). Podatki iz data/chapters,
+// napredek iz useProgress; Reši / Ponovi odpre reševanje dela.
 function ChapterPage() {
 	const { chapterId } = useParams();
 	const navigate = useNavigate();
+	const { isPartDone, getChapterStars } = useProgress();
 
-	const number = Number(chapterId);
-	const chapter =
-		mockChapters.find((c) => c.number === number) ?? mockChapters[0];
+	const chapter = chaptersById.get(`ch${chapterId}`);
+	if (!chapter) return <Navigate to="/" replace />;
+
+	const earned = getChapterStars(chapter.id);
 
 	return (
 		<main className="page chapter">
@@ -31,13 +40,15 @@ function ChapterPage() {
 					</p>
 					<h1 className="chapter__title">{chapter.title}</h1>
 					<p className="chapter__sl">{chapter.titleSl}</p>
-					<p className="chapter__desc">{chapter.description}</p>
+					{chapter.description && (
+						<p className="chapter__desc">{chapter.description}</p>
+					)}
 				</div>
 
 				<div className="chapter__stars">
-					<StarRow earned={chapter.earned} size={20} />
+					<StarRow earned={earned} size={20} />
 					<span className="chapter__starcount">
-						{chapter.earned}/{PARTS_PER_CHAPTER}
+						{earned}/{PARTS_PER_CHAPTER}
 						<Star
 							size={14}
 							fill="currentColor"
@@ -49,15 +60,26 @@ function ChapterPage() {
 			</header>
 
 			<section className="parts" aria-label="Deli poglavja">
-				{chapter.parts.map((title, index) => {
-					const done = index < chapter.earned;
+				{chapter.parts.map((part, index) => {
+					const done = isPartDone(part.id);
+					const ready = isPartReady(part);
+					const open = () => navigate(getPartPath(part));
 					return (
-						<div key={title} className="part">
+						<div key={part.id} className="part">
 							<span className="part__num">{index + 1}</span>
-							<span className="part__title">{title}</span>
+							<span className="part__title">{part.title}</span>
 
 							<div className="part__status">
-								{done ? (
+								{!ready ? (
+									<button
+										type="button"
+										className="btn btn--secondary"
+										disabled
+									>
+										<Clock size={16} aria-hidden="true" />
+										Kmalu
+									</button>
+								) : done ? (
 									<>
 										<span className="part__done">
 											<Star
@@ -71,6 +93,7 @@ function ChapterPage() {
 										<button
 											type="button"
 											className="btn btn--secondary"
+											onClick={open}
 										>
 											<RotateCcw
 												size={16}
@@ -83,6 +106,7 @@ function ChapterPage() {
 									<button
 										type="button"
 										className="btn btn--primary"
+										onClick={open}
 									>
 										<Play
 											size={16}

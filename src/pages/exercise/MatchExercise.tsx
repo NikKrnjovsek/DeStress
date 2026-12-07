@@ -96,10 +96,11 @@ function MatchExercise({
 	onClose,
 	onFinish,
 }: ExerciseProps) {
-	const { resolvedCount, totalCount, isComplete, dispatch } = useGameSession({
-		gameType: "matching",
-		itemIds: part.words.map((word) => word.id),
-	});
+	const { resolvedCount, totalCount, isComplete, result, dispatch } =
+		useGameSession({
+			gameType: "matching",
+			itemIds: part.words.map((word) => word.id),
+		});
 	const { play: playFeedback } = useFeedbackAudio();
 
 	const [enWords] = useState(() => shuffle(part.words));
@@ -123,10 +124,14 @@ function MatchExercise({
 		return () => clearTimeout(timer);
 	}, [wrong]);
 
+	function finish() {
+		if (result) onFinish(result);
+	}
+
 	useKeyDown((event) => {
 		if (event.key === "Enter" && isComplete) {
 			event.preventDefault();
-			onFinish();
+			finish();
 		}
 	});
 
@@ -337,7 +342,7 @@ function MatchExercise({
 						<button
 							type="button"
 							className="focus__next"
-							onClick={onFinish}
+							onClick={finish}
 						>
 							Naprej
 						</button>
