@@ -166,3 +166,63 @@ export function getTotalStars(
 		0,
 	);
 }
+
+export const EXPORT_FILENAME = "destress-napredek.json";
+
+// Napredek kot besedilo JSON (enaka oblika kot v localStorage).
+export function serializeProgress(): string {
+	const stored: StoredProgress = {
+		version: PROGRESS_VERSION,
+		parts: getProgress().parts,
+	};
+	return JSON.stringify(stored, null, 2);
+}
+
+// Prenese datoteko destress-napredek.json za prenos na drugo napravo.
+export function exportProgress(): void {
+	const blob = new Blob([serializeProgress()], { type: "application/json" });
+	const url = URL.createObjectURL(blob);
+	const link = document.createElement("a");
+	link.href = url;
+	link.download = EXPORT_FILENAME;
+	document.body.append(link);
+	link.click();
+	link.remove();
+	URL.revokeObjectURL(url);
+}
+
+export type ImportResult =
+	| { ok: true; partCount: number }
+	| { ok: false; reason: "invalid-file" | "unsupported-version" };
+
+// Preveri besedilo izvožene datoteke in z njim nadomesti trenutni napredek.
+export function importProgressText(text: string): ImportResult {
+	let data: unknown;
+	try {
+		data = JSON.parse(text);
+	} catch {
+		return { ok: false, reason: "invalid-file" };
+	}
+	const parsed = parseStoredProgress(data, (id) => partsById.has(id));
+	if (!parsed.ok) {
+		return {
+			ok: false,
+			reason:
+				parsed.reason === "unsupported-version"
+					? "unsupported-version"
+					: "invalid-file",
+		};
+	}
+	saveParts(parsed.parts);
+	return { ok: true, partCount: Object.keys(parsed.parts).length };
+}
+
+export async function importProgress(file: Blob): Promise<ImportResult> {
+	return importProgressText(await file.text());
+}
+
+// Pobriše ves napredek v tem brskalniku.
+export function resetProgress(): void {
+	writeRaw(null);
+	notify();
+}
