@@ -46,8 +46,3 @@ const chapterByPartId = new Map<string, Chapter>(
 export function getChapterOfPart(partId: string): Chapter | undefined {
 	return chapterByPartId.get(partId);
 }
-
-// Del ima vsebino za vaje (prazni deli se v UI lahko označijo »kmalu«).
-export function isPartReady(part: Part): boolean {
-	return part.words.length > 0 && part.grammar.length > 0;
-}
