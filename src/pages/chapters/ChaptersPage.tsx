@@ -18,8 +18,14 @@ function ChaptersPage() {
 	const percent = Math.round((totalStars / maxStars) * 100);
 
 	// »Nadaljuj« odpre prvi nerešen del, ki že ima vsebino.
+	// (Lahko je v kasnejšem poglavju, če prejšnja še nimajo vsebine.)
 	const openPart = getFirstOpenPart(isPartDone);
 	const openChapter = openPart ? getChapterOfPart(openPart.id) : undefined;
+
+	// Obkroženo je prvo poglavje, ki še nima vseh 4 zvezdic.
+	const currentChapter = chapters.find(
+		(chapter) => getChapterStars(chapter.id) < PARTS_PER_CHAPTER,
+	);
 
 	return (
 		<main className="page chapters">
@@ -81,7 +87,7 @@ function ChaptersPage() {
 						<article
 							key={chapter.number}
 							className={
-								chapter.id === openChapter?.id
+								chapter.id === currentChapter?.id
 									? "cc cc--current"
 									: "cc"
 							}
