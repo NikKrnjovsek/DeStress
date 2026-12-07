@@ -103,8 +103,6 @@ function MemoryExercise({
 	}
 
 	const percent = Math.round((resolvedCount / totalCount) * 100);
-	const stepLabel =
-		stepCount > 1 ? `Vaja ${step} od ${stepCount}` : "Dodatna vaja";
 
 	return (
 		<main className="mg-stage">
@@ -119,24 +117,25 @@ function MemoryExercise({
 						<X size={22} aria-hidden="true" />
 					</button>
 
-					<div className="mg-steps">
-						<span className="mg-steps-label">{stepLabel}</span>
-						{stepCount > 1 && (
-							<span className="mg-segs" aria-hidden="true">
-								{Array.from({ length: stepCount }).map(
-									(_, i) => (
-										<span
-											key={i}
-											className={
-												i < step
-													? "mg-seg mg-seg--on"
-													: "mg-seg"
-											}
-										/>
-									),
-								)}
-							</span>
-						)}
+					<div
+						className="mg-steps"
+						aria-label={`Vaja ${step} od ${stepCount}`}
+					>
+						<span className="mg-steps-label">
+							Vaja {step} od {stepCount}
+						</span>
+						<span className="mg-segs" aria-hidden="true">
+							{Array.from({ length: stepCount }).map((_, i) => (
+								<span
+									key={i}
+									className={
+										i < step
+											? "mg-seg mg-seg--on"
+											: "mg-seg"
+									}
+								/>
+							))}
+						</span>
 					</div>
 
 					<span className="mg-title">{part.title}</span>

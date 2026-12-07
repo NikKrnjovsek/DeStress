@@ -98,8 +98,6 @@ function ListenExercise({
 	}
 
 	const percent = Math.round((resolvedCount / totalCount) * 100);
-	const stepLabel =
-		stepCount > 1 ? `Vaja ${step} od ${stepCount}` : "Dodatna vaja";
 
 	return (
 		<main className="ls-stage">
@@ -114,24 +112,25 @@ function ListenExercise({
 						<X size={22} aria-hidden="true" />
 					</button>
 
-					<div className="ls-steps">
-						<span className="ls-steps-label">{stepLabel}</span>
-						{stepCount > 1 && (
-							<span className="ls-segs" aria-hidden="true">
-								{Array.from({ length: stepCount }).map(
-									(_, i) => (
-										<span
-											key={i}
-											className={
-												i < step
-													? "ls-seg ls-seg--on"
-													: "ls-seg"
-											}
-										/>
-									),
-								)}
-							</span>
-						)}
+					<div
+						className="ls-steps"
+						aria-label={`Vaja ${step} od ${stepCount}`}
+					>
+						<span className="ls-steps-label">
+							Vaja {step} od {stepCount}
+						</span>
+						<span className="ls-segs" aria-hidden="true">
+							{Array.from({ length: stepCount }).map((_, i) => (
+								<span
+									key={i}
+									className={
+										i < step
+											? "ls-seg ls-seg--on"
+											: "ls-seg"
+									}
+								/>
+							))}
+						</span>
 					</div>
 
 					<span className="ls-title">{part.title}</span>

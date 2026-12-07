@@ -14,7 +14,7 @@ import {
 	completePart,
 	type CompletePartResult,
 } from "../../progress/progressStore";
-import { getPartExercises } from "./exercises";
+import { pickPartExercises } from "./exercises";
 import PartComplete from "./PartComplete";
 
 interface Finished {
@@ -51,7 +51,7 @@ function PartSession({
 	chapterNumber: number;
 }) {
 	const navigate = useNavigate();
-	const [steps] = useState(() => getPartExercises(part));
+	const [steps, setSteps] = useState(() => pickPartExercises(part));
 	const [attempt, setAttempt] = useState(0);
 	const [index, setIndex] = useState(0);
 	const [results, setResults] = useState<readonly GameResult[]>([]);
@@ -73,7 +73,9 @@ function PartSession({
 		setFinished({ score, saved });
 	}
 
+	// Ponovitev dobi nov izbor vaj.
 	function replay() {
+		setSteps(pickPartExercises(part));
 		setAttempt(attempt + 1);
 		setIndex(0);
 		setResults([]);
