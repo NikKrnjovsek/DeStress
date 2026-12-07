@@ -4,6 +4,7 @@ import BuildExercise from "./BuildExercise";
 import GapFillExercise from "./GapFillExercise";
 import ListenExercise from "./ListenExercise";
 import MatchExercise from "./MatchExercise";
+import MemoryExercise from "./MemoryExercise";
 import type { ExerciseProps } from "./types";
 
 interface Exercise {
@@ -36,6 +37,11 @@ const EXTRA_EXERCISES: readonly Exercise[] = [
 	{
 		slug: "poslusaj",
 		Component: ListenExercise,
+		isReady: (part) => part.words.length >= 4,
+	},
+	{
+		slug: "spomin",
+		Component: MemoryExercise,
 		isReady: (part) => part.words.length >= 4,
 	},
 ];
