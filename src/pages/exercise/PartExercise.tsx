@@ -1,13 +1,6 @@
 import { Navigate, useNavigate, useParams } from "react-router";
-import { getChapterOfPart, isPartReady, partsById } from "../../data/chapters";
-import GapFillExercise from "./GapFillExercise";
-import MatchExercise from "./MatchExercise";
-
-// Vrstni red vaj v delu. Ko pride »Sestavi poved«, se doda sem.
-const EXERCISES = [
-	{ slug: "povezi", Component: MatchExercise },
-	{ slug: "dopolni", Component: GapFillExercise },
-];
+import { getChapterOfPart, partsById } from "../../data/chapters";
+import { getPartExercises } from "./exercises";
 
 function PartExercise() {
 	const { chapterId, partId = "", exercise } = useParams();
@@ -15,28 +8,28 @@ function PartExercise() {
 
 	const part = partsById.get(partId);
 	const chapter = getChapterOfPart(partId);
-	const index = EXERCISES.findIndex((e) => e.slug === exercise);
+	const exercises = part ? getPartExercises(part) : [];
+	const index = exercises.findIndex((e) => e.slug === exercise);
 
 	if (
 		!part ||
 		!chapter ||
 		String(chapter.number) !== chapterId ||
-		!isPartReady(part) ||
 		index === -1
 	) {
 		return <Navigate to="/" replace />;
 	}
 
 	const chapterPath = `/poglavje/${chapter.number}`;
-	const next = EXERCISES[index + 1];
-	const { Component } = EXERCISES[index];
+	const next = exercises[index + 1];
+	const { slug, Component } = exercises[index];
 
 	return (
 		<Component
-			key={`${part.id}/${index}`}
+			key={`${part.id}/${slug}`}
 			part={part}
 			step={index + 1}
-			stepCount={EXERCISES.length}
+			stepCount={exercises.length}
 			onClose={() => navigate(chapterPath)}
 			onFinish={() =>
 				navigate(

@@ -3,9 +3,12 @@ import { ArrowRight, Check, X } from "lucide-react";
 import { useFeedbackAudio } from "../../hooks/useFeedbackAudio";
 import { useGameSession } from "../../hooks/useGameSession";
 import { useKeyDown } from "../../hooks/useKeyDown";
+import { sample } from "../../utils/sample";
 import { shuffle } from "../../utils/shuffle";
 import type { ExerciseProps } from "./types";
 import "./GapFillExercise.css";
+
+const QUESTION_COUNT = 3;
 
 type OptState = "default" | "correct" | "error" | "muted";
 
@@ -30,7 +33,10 @@ function GapFillExercise({
 }: ExerciseProps) {
 	// V podatkih je pravilna možnost pogosto prva, zato jih premešamo.
 	const [questions] = useState(() =>
-		part.grammar.map((q) => ({ ...q, options: shuffle(q.options) })),
+		sample(part.grammar, QUESTION_COUNT).map((q) => ({
+			...q,
+			options: shuffle(q.options),
+		})),
 	);
 	const { resolvedCount, totalCount, dispatch } = useGameSession({
 		gameType: "grammar",

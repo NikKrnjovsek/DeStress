@@ -16,10 +16,10 @@ const THEME_OPTIONS: {
 	label: string;
 	Icon: typeof Monitor;
 }[] = [
-		{ mode: "system", label: "Sistem", Icon: Monitor },
-		{ mode: "light", label: "Svetla", Icon: Sun },
-		{ mode: "dark", label: "Temna", Icon: Moon },
-	];
+	{ mode: "system", label: "Sistem", Icon: Monitor },
+	{ mode: "light", label: "Svetla", Icon: Sun },
+	{ mode: "dark", label: "Temna", Icon: Moon },
+];
 
 function SettingsPage() {
 	const [theme, setTheme] = useState<ThemeMode>(() => getStoredThemeMode());
