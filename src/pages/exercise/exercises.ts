@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import type { Part } from "../../models/chapter";
 import BuildExercise from "./BuildExercise";
 import GapFillExercise from "./GapFillExercise";
+import ListenExercise from "./ListenExercise";
 import MatchExercise from "./MatchExercise";
 import type { ExerciseProps } from "./types";
 
@@ -30,7 +31,20 @@ const EXERCISES: readonly Exercise[] = [
 	},
 ];
 
+// Dodatna vadba: vsaka se rešuje posebej in ne vpliva na zvezdico.
+const EXTRA_EXERCISES: readonly Exercise[] = [
+	{
+		slug: "poslusaj",
+		Component: ListenExercise,
+		isReady: (part) => part.words.length >= 4,
+	},
+];
+
 // Vaje, za katere ima del vsebino. Prazen seznam pomeni, da del še ni pripravljen.
 export function getPartExercises(part: Part): readonly Exercise[] {
 	return EXERCISES.filter((exercise) => exercise.isReady(part));
+}
+
+export function getExtraExercises(part: Part): readonly Exercise[] {
+	return EXTRA_EXERCISES.filter((exercise) => exercise.isReady(part));
 }

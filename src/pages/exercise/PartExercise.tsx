@@ -1,6 +1,6 @@
 import { Navigate, useNavigate, useParams } from "react-router";
 import { getChapterOfPart, partsById } from "../../data/chapters";
-import { getPartExercises } from "./exercises";
+import { getExtraExercises, getPartExercises } from "./exercises";
 
 function PartExercise() {
 	const { chapterId, partId = "", exercise } = useParams();
@@ -8,7 +8,10 @@ function PartExercise() {
 
 	const part = partsById.get(partId);
 	const chapter = getChapterOfPart(partId);
-	const exercises = part ? getPartExercises(part) : [];
+	// Dodatna vaja je samostojna, zato je zaporedje dolgo eno vajo.
+	const extra =
+		part && getExtraExercises(part).find((e) => e.slug === exercise);
+	const exercises = extra ? [extra] : part ? getPartExercises(part) : [];
 	const index = exercises.findIndex((e) => e.slug === exercise);
 
 	if (
