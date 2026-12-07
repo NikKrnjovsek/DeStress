@@ -1,4 +1,5 @@
-export type GameType = "memory" | "matching" | "grammar" | "listening";
+export type GameType =
+	"memory" | "matching" | "grammar" | "listening" | "spelling";
 export type ScoredGameType = Exclude<GameType, "memory">;
 export type LessonStars = 1 | 2 | 3;
 

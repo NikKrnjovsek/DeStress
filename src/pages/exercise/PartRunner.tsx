@@ -8,6 +8,7 @@ import {
 	partsById,
 } from "../../data/chapters";
 import { getPartScore, type PartScore } from "../../game/partScore";
+import { isSpellable } from "../../game/spelling";
 import type { Part } from "../../models/chapter";
 import type { GameResult } from "../../models/game";
 import {
@@ -17,6 +18,7 @@ import {
 import GapFillExercise from "./GapFillExercise";
 import MatchExercise from "./MatchExercise";
 import PartComplete from "./PartComplete";
+import SpellExercise from "./SpellExercise";
 import type { ExerciseProps } from "./types";
 
 interface ExerciseStep {
@@ -33,6 +35,11 @@ const EXERCISES: readonly ExerciseStep[] = [
 		slug: "povezi",
 		Component: MatchExercise,
 		hasContent: (part) => part.words.length > 0,
+	},
+	{
+		slug: "zapisi",
+		Component: SpellExercise,
+		hasContent: (part) => part.words.some(isSpellable),
 	},
 	{
 		slug: "dopolni",
