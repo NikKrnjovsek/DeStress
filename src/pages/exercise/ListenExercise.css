@@ -118,13 +118,19 @@
 	background: var(--accent);
 }
 
+.ls-instr {
+	margin: 20px 0 0;
+	color: var(--muted);
+	font-size: 15px;
+}
+
 /* Gumb za predvajanje */
 .ls-play {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	gap: 10px;
-	margin: 28px auto 24px;
+	margin: 20px auto 24px;
 	padding: 14px 28px;
 	min-width: 220px;
 	border: 1px solid var(--border);
@@ -140,7 +146,7 @@
 	border-color: var(--ink-strong);
 }
 
-/* Med predvajanjem (za A): obarvan gumb z valovi */
+/* Med predvajanjem: obarvan gumb z valovi */
 .ls-play--playing {
 	background: var(--badge-bg);
 	border-color: var(--badge-bg);
@@ -179,75 +185,7 @@
 	}
 }
 
-/* Slikovne možnosti (2 × 2) */
-.ls-options {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 14px;
-}
-
-.ls-opt {
-	display: flex;
-	flex-direction: column;
-	gap: 10px;
-	padding: 14px;
-	border: 1px solid var(--border);
-	border-radius: var(--radius-card);
-	background: var(--surface);
-	cursor: pointer;
-}
-
-.ls-opt:hover {
-	border-color: var(--ink-strong);
-}
-
-/* Prikazna sličica (placeholder): prečrtan pravokotnik */
-.ls-thumb {
-	aspect-ratio: 16 / 10;
-	border-radius: var(--radius-btn);
-	background:
-		linear-gradient(
-			to bottom right,
-			transparent calc(50% - 1px),
-			var(--border) 50%,
-			transparent calc(50% + 1px)
-		),
-		linear-gradient(
-			to bottom left,
-			transparent calc(50% - 1px),
-			var(--border) 50%,
-			transparent calc(50% + 1px)
-		),
-		var(--surface-2);
-}
-
-.ls-cap {
-	text-align: center;
-	font-size: 14px;
-	font-weight: 500;
-	color: var(--muted);
-}
-
-/* Stanja možnosti (za A) */
-.ls-opt--correct {
-	border-color: var(--success);
-	background: var(--success-weak);
-}
-
-.ls-opt--correct .ls-cap {
-	color: var(--ink);
-}
-
-.ls-opt--error {
-	border-color: var(--error);
-	background: var(--error-weak);
-}
-
-.ls-opt--error .ls-cap {
-	color: var(--error);
-}
-
-/* Napaka zvoka (za A): rdeč trak, vaja se nadaljuje */
+/* Napaka zvoka: rdeč trak, vaja se nadaljuje */
 .ls-error {
 	display: flex;
 	align-items: flex-start;
@@ -261,7 +199,7 @@
 	font-size: 14px;
 }
 
-/* Besedilne možnosti (brez slike) – kot pri Dopolni (za A) */
+/* Možnosti – kot pri Dopolni */
 .ls-text {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
@@ -271,7 +209,6 @@
 .ls-topt {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
 	gap: 10px;
 	padding: 14px 16px;
 	min-height: 52px;
@@ -282,6 +219,28 @@
 	font-size: 15px;
 	font-weight: 500;
 	cursor: pointer;
+}
+
+.ls-topt:hover:enabled {
+	border-color: var(--ink-strong);
+}
+
+.ls-topt:disabled {
+	cursor: default;
+}
+
+.ls-topt__num {
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.ls-topt__label {
+	flex: 1;
+	text-align: left;
+}
+
+.ls-topt--muted {
+	opacity: 0.55;
 }
 
 .ls-topt--correct {
@@ -295,7 +254,7 @@
 	color: var(--error);
 }
 
-/* Noga, ko je odgovor pravilen (za A) */
+/* Noga po odgovoru */
 .ls-foot {
 	display: flex;
 	align-items: center;
@@ -310,6 +269,12 @@
 	font-size: 15px;
 	font-weight: 600;
 	color: var(--success);
+}
+
+.ls-foot__wrong {
+	font-size: 15px;
+	font-weight: 500;
+	color: var(--error);
 }
 
 .ls-next {

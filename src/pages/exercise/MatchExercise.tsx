@@ -17,6 +17,7 @@ import { useFeedbackAudio } from "../../hooks/useFeedbackAudio";
 import { useGameSession } from "../../hooks/useGameSession";
 import { useKeyDown } from "../../hooks/useKeyDown";
 import type { Word } from "../../models/word";
+import { sample } from "../../utils/sample";
 import { shuffle } from "../../utils/shuffle";
 import type { ExerciseProps } from "./types";
 import "./MatchExercise.css";
@@ -31,6 +32,8 @@ interface Pair {
 }
 
 const WRONG_FLASH_MS = 600;
+const MIN_PAIRS = 4;
+const MAX_PAIRS = 6;
 
 interface ItemProps {
 	word: Word;
@@ -96,15 +99,17 @@ function MatchExercise({
 	onClose,
 	onFinish,
 }: ExerciseProps) {
+	// Vsak zagon vaje dobi drug nabor besed.
+	const [words] = useState(() => sample(part.words, MIN_PAIRS, MAX_PAIRS));
 	const { resolvedCount, totalCount, isComplete, result, dispatch } =
 		useGameSession({
 			gameType: "matching",
-			itemIds: part.words.map((word) => word.id),
+			itemIds: words.map((word) => word.id),
 		});
 	const { play: playFeedback } = useFeedbackAudio();
 
-	const [enWords] = useState(() => shuffle(part.words));
-	const [slWords] = useState(() => shuffle(part.words));
+	const [enWords] = useState(() => shuffle(words));
+	const [slWords] = useState(() => shuffle(words));
 	const [selected, setSelected] = useState<Partial<Pair>>({});
 	const [wrong, setWrong] = useState<Pair | null>(null);
 	const [matched, setMatched] = useState<readonly Word[]>([]);
@@ -136,7 +141,7 @@ function MatchExercise({
 	});
 
 	const isMatched = (id: string) => matched.some((word) => word.id === id);
-	const findWord = (id: string) => part.words.find((word) => word.id === id);
+	const findWord = (id: string) => words.find((word) => word.id === id);
 
 	function tryPair(en: string, sl: string) {
 		const correct = en === sl;
@@ -148,7 +153,7 @@ function MatchExercise({
 			const nowMatched = [...matched, word];
 			setMatched(nowMatched);
 			playFeedback(
-				nowMatched.length === part.words.length ? "complete" : true,
+				nowMatched.length === words.length ? "complete" : true,
 			);
 		} else {
 			setWrong({ en, sl });

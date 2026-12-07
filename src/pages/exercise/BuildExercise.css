@@ -129,6 +129,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px;
+	align-content: flex-start;
 	min-height: 104px;
 	padding: 18px;
 	border: 2px dashed var(--border);
@@ -140,6 +141,7 @@
 }
 
 .sp-tray--empty {
+	align-content: center;
 	align-items: center;
 	justify-content: center;
 }
@@ -183,6 +185,16 @@
 	font-size: 15px;
 	font-weight: 500;
 	cursor: pointer;
+	touch-action: none;
+}
+
+/* Črta pokaže, kam bo padla vlečena beseda */
+.sp-placed--before {
+	box-shadow: -6px 0 0 -2px var(--accent);
+}
+
+.sp-placed--after {
+	box-shadow: 6px 0 0 -2px var(--accent);
 }
 
 .sp-tray--correct .sp-placed {
@@ -223,13 +235,18 @@
 	opacity: 0.35;
 }
 
-/* Prazno mesto v naboru (od koder je beseda vzeta) */
+/* Prazno mesto v naboru (od koder je beseda vzeta). Nevidna beseda ohrani
+   širino, da se ostale ne premaknejo. */
 .sp-slot {
-	min-width: 72px;
-	height: 44px;
+	padding: 10px 16px;
 	border: 1px dashed var(--border);
 	border-radius: var(--radius-btn);
 	background: transparent;
+	color: transparent;
+	font-size: 15px;
+	font-weight: 500;
+	line-height: normal;
+	user-select: none;
 }
 
 /* Dvignjena beseda med vlečenjem: senca in rahel nagib */

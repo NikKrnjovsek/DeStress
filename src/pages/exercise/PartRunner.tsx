@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router";
 import {
 	getChapterOfPart,
@@ -8,45 +8,14 @@ import {
 	partsById,
 } from "../../data/chapters";
 import { getPartScore, type PartScore } from "../../game/partScore";
-import { isSpellable } from "../../game/spelling";
 import type { Part } from "../../models/chapter";
 import type { GameResult } from "../../models/game";
 import {
 	completePart,
 	type CompletePartResult,
 } from "../../progress/progressStore";
-import GapFillExercise from "./GapFillExercise";
-import MatchExercise from "./MatchExercise";
+import { getPartExercises } from "./exercises";
 import PartComplete from "./PartComplete";
-import SpellExercise from "./SpellExercise";
-import type { ExerciseProps } from "./types";
-
-interface ExerciseStep {
-	slug: string;
-	Component: (props: ExerciseProps) => ReactNode;
-	// Vaja se izpusti, če del zanjo nima vsebine.
-	hasContent: (part: Part) => boolean;
-}
-
-// Privzeti vrstni red vaj v delu. »Sestavi poved« (part.sentences) se doda
-// sem, ko bo vaja delovala (A4).
-const EXERCISES: readonly ExerciseStep[] = [
-	{
-		slug: "povezi",
-		Component: MatchExercise,
-		hasContent: (part) => part.words.length > 0,
-	},
-	{
-		slug: "zapisi",
-		Component: SpellExercise,
-		hasContent: (part) => part.words.some(isSpellable),
-	},
-	{
-		slug: "dopolni",
-		Component: GapFillExercise,
-		hasContent: (part) => part.grammar.length > 0,
-	},
-];
 
 interface Finished {
 	score: PartScore;
@@ -82,7 +51,7 @@ function PartSession({
 	chapterNumber: number;
 }) {
 	const navigate = useNavigate();
-	const [steps] = useState(() => EXERCISES.filter((e) => e.hasContent(part)));
+	const [steps] = useState(() => getPartExercises(part));
 	const [attempt, setAttempt] = useState(0);
 	const [index, setIndex] = useState(0);
 	const [results, setResults] = useState<readonly GameResult[]>([]);
