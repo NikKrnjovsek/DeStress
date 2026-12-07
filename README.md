@@ -1,126 +1,59 @@
-<p align="center">
-  <img src="images/tobi.svg" alt="Tobi the turtle" width="140">
-</p>
+# DeStress
 
-# Stress 🐢
+Spletna aplikacija za vajo angleščine za dijake 1. letnika gimnazije. Vsebina
+sledi poglavjem i-učbenika
+[Angleščina 1](https://eucbeniki.sio.si/ang1/index.html).
 
-Stress is a web application that helps Slovenian primary-school pupils,
-particularly around Grade 4, learn English through vocabulary games and
-listening activities.
+![Začetna stran s poglavji](images/poglavja.png)
 
-Learners explore lessons with Tobi the turtle, track their progress,
-and earn rewards to personalize their experience.
+## Kako deluje
 
-<p align="center">
-  <img src="images/roadmap.png" alt="Stress app screenshot" width="700">
-</p>
+- 9 poglavij s po 4 deli. Vsa so odprta, vrstni red je poljuben.
+- Vsak del ima 4 vaje: najprej Poveži, nato 3 naključne izmed vaj Zapiši,
+  Dopolni, Sestavi poved, Poslušaj in Spomin.
+- Rešen del prinese eno zvezdico, skupaj jih je 36. Ob ponovitvi zvezdica
+  ostane, shrani se najboljši rezultat.
+- Prijave ni. Napredek se shrani v brskalniku (`localStorage`), v nastavitvah
+  ga je mogoče izvoziti, uvoziti ali ponastaviti.
+- Izgovorjava uporablja Web Speech API, zato je odvisna od angleških glasov v
+  brskalniku oziroma sistemu.
 
-## ✨ Features
+## Zagon
 
-- 🗺️ **Learning roadmap:** 12 lessons with 8 vocabulary words each.
-- 🎮 **Four activities in every lesson:**
-    - **Match:** connect English words with their meanings.
-    - **Memory:** match words and pictures in a memory game.
-    - **Listening:** listen to a word and select the matching picture.
-    - **Fill in the Blank:** complete missing words.
-- 📅 **Word of the week:** 52 weekly seasonal vocabulary entries with short
-  usage examples.
-- 🔊 **Pronunciation audio:** AI-generated pronunciations for the vocabulary
-  used in the app.
-- ⭐ **Results and progress:** feedback after activities and star-based lesson
-  results. Match, Listening, and Fill in the Blank award 1–3 stars based on
-  mistakes; these results are averaged to determine the lesson's stars.
-  Memory does not contribute to the star rating. Learners can earn up to
-  36 lesson stars in total.
-- 💾 **No account needed:** progress is stored locally in the browser.
-
-## 🛠️ Technology stack
-
-- React
-- Vite
-- TypeScript
-- CSS
-
-## 🚀 Development
-
-Requires Node.js 24 and npm 11.
+Potrebna sta Node.js 24 in npm 11.
 
 ```sh
-npm ci       # once after cloning, or when dependencies change
+npm ci
 npm run dev
 ```
 
-There is no sign-in. Progress is saved in the browser's `localStorage`
-under the key `destress.progress.v1` (one entry per solved chapter part).
-To reset it, clear the site data in the browser or run
-`localStorage.removeItem("destress.progress.v1")` in the console.
+| Ukaz             | Namen                                     |
+| ---------------- | ----------------------------------------- |
+| `npm run check`  | oblikovanje, ESLint in produkcijski build |
+| `npm test`       | testi (Vitest)                            |
+| `npm run format` | samodejno oblikovanje kode                |
 
-### ✅ Checks
+## Struktura
 
-- `npm run check` - formatting, linting, and build.
-- `npm test` - unit tests (Vitest) for progress storage and game logic.
-- `npm run format` - format files.
+Aplikacija je napisana v Reactu in TypeScriptu, za razvoj in build skrbi Vite.
 
-## 🔗 Sources and acknowledgements
+| Mapa                | Vsebina                              |
+| ------------------- | ------------------------------------ |
+| `src/data/chapters` | vsebina poglavij                     |
+| `src/game`          | logika vaj, ločena od prikaza        |
+| `src/pages`         | strani in vaje (`exercise`)          |
+| `src/progress`      | shranjevanje in preverjanje napredka |
 
-Third-party assets remain subject to their respective licenses and terms.
-The references below do not imply endorsement by their authors or publishers.
+Novo vajo se doda v `src/pages/exercise/exercises.ts`.
 
-### Atkinson Hyperlegible - font
+## Avtorji in viri
 
-The application uses
-[Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible?preview.script=Latn),
-a typeface developed for the Braille Institute with an emphasis on
-distinguishing letterforms and improving readability.
+Avtorji: Nik Krnjovšek, Andraž Osetič in Blaž Kolman.
 
-- **Source:** Google Fonts.
-- **License:** SIL Open Font License 1.1.
-- **Project and license information:**
-  [Atkinson Hyperlegible font project](https://github.com/googlefonts/atkinson-hyperlegible).
+Projekt je nadgradnja študentskega projekta
+[Stress](https://github.com/filipotocnik/stress) (Filip, Pia, Teodora in Špela),
+ki je bil namenjen učencem 4. razreda osnovne šole.
 
-### OpenMoji - emoji illustrations and icons
-
-Most emoji illustrations and icons used in the application are from
-[OpenMoji](https://openmoji.org/), an open-source emoji project.
-
-- **Credit:** OpenMoji contributors.
-- **License:**
-  [Creative Commons Attribution-ShareAlike 4.0 International
-  (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
-
-### 📚 Learning-content and design references
-
-The following sources informed vocabulary selection, lesson planning, and
-child-focused interface design. The app is not a complete official curriculum.
-
-<details>
-<summary>View learning-content and UX/UI references</summary>
-
-#### Learning content
-
-- **Cambridge Assessment English:** [Pre A1 Starters word list (2018)](https://www.cambridgeenglish.org/images/351849-pre-a1-starters-word-list-2018.pdf).
-- **Eurydice:** [Poučevanje in učenje v osnovnošolskem izobraževanju (2026)](https://eurydice.eacea.ec.europa.eu/sl/eurypedia/slovenia/poucevanje-ucenje-v-osnovnosolskem-izobrazevanju).
-- **Slovenian national curricula:**
-  [Tuji jezik v 1. razredu (2024)](https://www.gov.si/assets/ministrstva/MVI/Dokumenti/Osnovna-sola/Ucni-nacrti/obvezni/TUJI-JEZIK-V-1.-RAZREDU-2024.pdf);
-  [Tuji jezik v 2. in 3. razredu (2013)](https://www.gov.si/assets/ministrstva/MVI/Dokumenti/Osnovna-sola/Ucni-nacrti/obvezni/UN_TJ_2._in_3._razred_OS.pdf);
-  [Tuji jezik – angleščina (2025)](https://www.gov.si/assets/ministrstva/MVI/Dokumenti/Osnovna-sola/Ucni-nacrti/Ucni-nacrti/2025/UN_OS/Ucni_nacrt_tuji_jezik_-_anglescina_2025.pdf);
-  [Didaktična priporočila (2025)](https://www.gov.si/assets/ministrstva/MVI/Dokumenti/Osnovna-sola/Ucni-nacrti/Ucni-nacrti/2025/UN_OS/Didakticna_priporocila_k_ucnemu_nacrtu_tuji_jezik_anglescina_2025.pdf).
-- **Mladinska knjiga - annual teaching plans:**
-  [Rainbow Bridge 2](https://mladinska-knjiga.si/wp-content/uploads/2026/04/rainbow_bridge_2.pdf),
-  [Rainbow Bridge 3](https://mladinska-knjiga.si/wp-content/uploads/2026/04/rainbow_bridge_3_0.pdf),
-  [Rainbow Bridge 4](https://mladinska-knjiga.si/wp-content/uploads/2026/04/rainbow_bridge_4.pdf).
-
-#### UX/UI design
-
-- **Feifei Liu, Nielsen Norman Group:**
-  [Designing for kids: Cognitive considerations (2018)](https://www.nngroup.com/articles/kids-cognition/);
-  [Designing for children (2019, video)](https://www.nngroup.com/videos/designing-children/).
-- **Catalina Naranjo-Bock, UXmatters:**
-  [Typography in applications for children (2011)](https://www.uxmatters.com/mt/archives/2011/06/effective-use-of-typography-in-applications-for-children-3.php);
-  [Color and graphics for ages 7–14 (2011)](https://www.uxmatters.com/mt/archives/2011/12/effective-use-of-color-and-graphics-in-applications-for-children-part-ii-kids-7-to-14-years-of-age.php).
-- **Philip Osborne, UXmatters:**
-  [UX design for kids: Key design considerations (2020)](https://www.uxmatters.com/mt/archives/2020/01/ux-design-for-kids-key-design-considerations.php).
-- **Brian Livingston, InfoWorld:**
-  [Many Web sites aren’t designed well for kids (2002)](https://www.infoworld.com/article/2225267/many-web-sites-aren-t-designed-well-for-kids.html).
-
-</details>
+- Vsebina: povzeta po i-učbeniku Angleščina 1 (CC BY-NC-SA 2.5 SI).
+- Pisava: [Inter](https://rsms.me/inter/) (SIL OFL 1.1).
+- Ikone: [Lucide](https://lucide.dev/) (ISC).

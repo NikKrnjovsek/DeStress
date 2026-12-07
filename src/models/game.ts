@@ -1,14 +1,6 @@
 export type GameType =
 	"memory" | "matching" | "grammar" | "listening" | "build" | "spelling";
 export type ScoredGameType = Exclude<GameType, "memory">;
-export type LessonStars = 1 | 2 | 3;
-
-export const REQUIRED_GAMES: readonly GameType[] = [
-	"memory",
-	"matching",
-	"grammar",
-	"listening",
-];
 
 interface FinishedGame {
 	totalItems: number;
@@ -22,10 +14,6 @@ export type GameResult = FinishedGame &
 		| { gameType: "memory"; firstTryCorrect: null }
 		| { gameType: ScoredGameType; firstTryCorrect: number }
 	);
-
-export type GameResults = {
-	[Game in GameType]?: GameResult & { gameType: Game };
-};
 
 export interface GameSessionInput {
 	gameType: GameType;

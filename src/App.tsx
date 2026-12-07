@@ -5,6 +5,7 @@ import ChaptersPage from "./pages/chapters/ChaptersPage";
 import ChapterPage from "./pages/chapter/ChapterPage";
 import PartRunner from "./pages/exercise/PartRunner";
 import SettingsPage from "./pages/settings/SettingsPage";
+import { useScrollToTop } from "./hooks/useScrollToTop";
 
 function App() {
 	return (
@@ -24,6 +25,8 @@ function App() {
 }
 
 function AppLayout() {
+	useScrollToTop();
+
 	return (
 		<div className="app-layout">
 			<Navbar />

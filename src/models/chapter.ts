@@ -3,7 +3,7 @@ import type { Word } from "./word";
 
 // Del poglavja = ena lekcija iz učbenika (8–10 besed + vaje).
 // Besede so tipa Word (z id-ji), da jih igre lahko uporabijo prek
-// useGameSession (part.words namesto starega wordsById).
+// useGameSession.
 export interface Part {
 	id: string; // npr. "ch7-p1"
 	title: string; // angleški naslov iz učbenika

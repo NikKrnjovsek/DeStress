@@ -10,6 +10,7 @@ import {
 import { useFeedbackAudio } from "../../hooks/useFeedbackAudio";
 import { useGameSession } from "../../hooks/useGameSession";
 import { useKeyDown } from "../../hooks/useKeyDown";
+import { useSpeech } from "../../hooks/useSpeech";
 import type { ExerciseProps } from "./types";
 import "./SpellExercise.css";
 
@@ -34,7 +35,8 @@ function SpellExercise({
 		gameType: "spelling",
 		itemIds: words.map((word) => word.id),
 	});
-	const { play: playFeedback } = useFeedbackAudio();
+	const { play: playFeedback, stop: stopFeedback } = useFeedbackAudio();
+	const { speak, stop: stopSpeech } = useSpeech();
 	const input = useRef<HTMLInputElement>(null);
 
 	const [index, setIndex] = useState(0);
@@ -89,8 +91,7 @@ function SpellExercise({
 		setLetters(finalLetters);
 		setLocks(locks.map((lock) => (lock === "none" ? "correct" : lock)));
 		setStatus("solved");
-		playFeedback(isLast ? "complete" : true);
-		// Ko bo na voljo izgovorjava (A3), se tu izgovori word.en.
+		playFeedback(isLast ? "complete" : true, () => speak(word.en));
 	}
 
 	function check() {
@@ -139,6 +140,9 @@ function SpellExercise({
 			if (result) onFinish(result);
 			return;
 		}
+		// Prejšnja beseda se ne sme izgovoriti ob naslednji.
+		stopFeedback();
+		stopSpeech();
 		const nextTarget = getSpellTarget(words[index + 1].en);
 		setIndex(index + 1);
 		setLetters(Array(nextTarget.letterCount).fill(""));
