@@ -5,6 +5,7 @@ import {
 	getChapterOfPart,
 	getFirstOpenPart,
 	getPartPath,
+	isPartReady,
 	PARTS_PER_CHAPTER,
 } from "../../data/chapters";
 import { useProgress } from "../../hooks/useProgress";
@@ -17,15 +18,18 @@ function ChaptersPage() {
 	const { totalStars, maxStars, isPartDone, getChapterStars } = useProgress();
 	const percent = Math.round((totalStars / maxStars) * 100);
 
-	// »Nadaljuj« odpre prvi nerešen del, ki že ima vsebino.
-	// (Lahko je v kasnejšem poglavju, če prejšnja še nimajo vsebine.)
-	const openPart = getFirstOpenPart(isPartDone);
-	const openChapter = openPart ? getChapterOfPart(openPart.id) : undefined;
-
 	// Obkroženo je prvo poglavje, ki še nima vseh 4 zvezdic.
 	const currentChapter = chapters.find(
 		(chapter) => getChapterStars(chapter.id) < PARTS_PER_CHAPTER,
 	);
+
+	// »Nadaljuj« odpre prvi nerešen del obkroženega poglavja. Če ta del še
+	// nima vsebine, odpre prvi nerešen del z vsebino kjerkoli drugje.
+	const openPart =
+		currentChapter?.parts.find(
+			(part) => isPartReady(part) && !isPartDone(part.id),
+		) ?? getFirstOpenPart(isPartDone);
+	const openChapter = openPart ? getChapterOfPart(openPart.id) : undefined;
 
 	return (
 		<main className="page chapters">
