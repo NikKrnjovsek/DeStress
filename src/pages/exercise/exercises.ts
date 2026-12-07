@@ -1,63 +1,65 @@
 import type { ComponentType } from "react";
 import type { Part } from "../../models/chapter";
+import type { GameType } from "../../models/game";
+import { isSpellable } from "../../game/spelling";
+import { sample } from "../../utils/sample";
 import BuildExercise from "./BuildExercise";
 import GapFillExercise from "./GapFillExercise";
 import ListenExercise from "./ListenExercise";
 import MatchExercise from "./MatchExercise";
 import MemoryExercise from "./MemoryExercise";
 import SpellExercise from "./SpellExercise";
-import { isSpellable } from "../../game/spelling";
 import type { ExerciseProps } from "./types";
 
 interface Exercise {
-	slug: string; // pri dodatni vadbi zadnji del poti, npr. /poglavje/7/del/ch7-p1/spomin
+	gameType: GameType;
 	Component: ComponentType<ExerciseProps>;
 	isReady: (part: Part) => boolean; // ali ima del dovolj vsebine za to vajo
 }
 
-// Vaje za zvezdico, v vrstnem redu reševanja. Veljajo za vse dele.
-const EXERCISES: readonly Exercise[] = [
+export const EXERCISES_PER_PART = 4;
+
+// Vsak del se začne s Poveži, da dijak najprej spozna besede.
+const FIRST_EXERCISE: Exercise = {
+	gameType: "matching",
+	Component: MatchExercise,
+	isReady: (part) => part.words.length >= 2,
+};
+
+// Iz teh vaj se naključno izberejo preostale.
+const OTHER_EXERCISES: readonly Exercise[] = [
 	{
-		slug: "povezi",
-		Component: MatchExercise,
-		isReady: (part) => part.words.length >= 2,
-	},
-	{
-		slug: "zapisi",
+		gameType: "spelling",
 		Component: SpellExercise,
 		isReady: (part) => part.words.some(isSpellable),
 	},
 	{
-		slug: "dopolni",
+		gameType: "grammar",
 		Component: GapFillExercise,
 		isReady: (part) => part.grammar.length > 0,
 	},
 	{
-		slug: "sestavi",
+		gameType: "build",
 		Component: BuildExercise,
 		isReady: (part) => part.sentences.length > 0,
 	},
-];
-
-// Dodatna vadba: vsaka se rešuje posebej in ne vpliva na zvezdico.
-const EXTRA_EXERCISES: readonly Exercise[] = [
 	{
-		slug: "poslusaj",
+		gameType: "listening",
 		Component: ListenExercise,
 		isReady: (part) => part.words.length >= 4,
 	},
 	{
-		slug: "spomin",
+		gameType: "memory",
 		Component: MemoryExercise,
 		isReady: (part) => part.words.length >= 4,
 	},
 ];
 
-// Vaje, za katere ima del vsebino. Prazen seznam pomeni, da del še ni pripravljen.
-export function getPartExercises(part: Part): readonly Exercise[] {
-	return EXERCISES.filter((exercise) => exercise.isReady(part));
-}
-
-export function getExtraExercises(part: Part): readonly Exercise[] {
-	return EXTRA_EXERCISES.filter((exercise) => exercise.isReady(part));
+// Vaje za eno reševanje dela: Poveži in 3 različne naključne vaje.
+// Vsak klic vrne nov izbor.
+export function pickPartExercises(part: Part): readonly Exercise[] {
+	const others = OTHER_EXERCISES.filter((exercise) => exercise.isReady(part));
+	return [FIRST_EXERCISE, ...sample(others, EXERCISES_PER_PART - 1)].filter(
+		(exercise) => exercise.isReady(part),
+	);
 }
